@@ -58,6 +58,7 @@ Service::Service(Around around, QObject *parent)
     connect(&m_job, &Job::changed, this, [this] {
         if (const QString now = State(); now != m_said) {
             m_said = now;
+            track();
             Q_EMIT Changed();
         }
     });
@@ -231,8 +232,23 @@ void Service::notices()
     }
 }
 
+void Service::track()
+{
+    if (!m_job.active() || windowOpen()) {
+        delete m_tracker;
+        return;
+    }
+    const QJsonObject state = QJsonDocument::fromJson(m_said.toUtf8()).object(), job = state[u"job"_s].toObject();
+    const QJsonObject step = job[u"steps"_s].toArray().at(job[u"at"_s].toInt()).toObject();
+    const QString word = step[u"words"_s][0].toString();
+    if (!m_tracker)
+        m_tracker = new Tracker(word == u"install" || word == u"remove" ? word : u"update"_s, state[u"title"_s].toString(), this);
+    m_tracker->progress(state[u"title"_s].toString(), state[u"percent"_s].toInt());
+}
+
 void Service::ended()
 {
+    delete m_tracker;
     const QJsonObject job = m_job.state();
     const QString result = job[u"result"_s].toString();
     // what was updated doesn't wait any more; asking Flathub again would only say the same

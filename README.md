@@ -75,7 +75,7 @@ A small service of your user, `vitro-stored`, looks for updates about once a day
 
 - **One notice for all of them**, once a week at most, or once a day or month. Never twice for the same updates. *Preferences* turns it off.
 - Nothing is ever installed, updated or removed by itself.
-- With [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island), the number of updates and the progress show there. It isn't needed.
+- While the window is closed, Plasma shows the progress of a change with its copies and downloads. With [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island), it shows on the pill, and an addon has the number of updates and says when a restart is needed. It isn't needed.
 
 If Discover is installed too, it has a notifier of its own.
 

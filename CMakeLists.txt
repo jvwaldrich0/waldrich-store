@@ -35,7 +35,7 @@ add_executable(vitro-store-worker worker/worker.h worker/main.cpp worker/flat.cp
 target_link_libraries(vitro-store-worker PRIVATE arch PkgConfig::FLATPAK PkgConfig::FWUPD)
 
 # the service: it looks for updates and starts what was agreed to
-qt_add_library(work STATIC src/watch.h src/watch.cpp src/job.h src/job.cpp src/service.h src/service.cpp src/words.h src/words.cpp)
+qt_add_library(work STATIC src/watch.h src/watch.cpp src/job.h src/job.cpp src/service.h src/service.cpp src/tracker.h src/tracker.cpp src/words.h src/words.cpp)
 target_link_libraries(work PUBLIC Qt6::DBus)
 qt_add_executable(vitro-stored src/daemon.cpp)
 target_link_libraries(vitro-stored PRIVATE work)

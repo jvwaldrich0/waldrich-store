@@ -2,6 +2,7 @@
 #pragma once
 
 #include "job.h"
+#include "tracker.h"
 #include "watch.h"
 
 #include <QFileSystemWatcher>
@@ -60,6 +61,7 @@ private:
     void notices();
     void restart();
     void ended();
+    void track(); // shows the job on the desktop
     bool windowOpen() const;
     int option(const char *name) const;
 
@@ -70,6 +72,7 @@ private:
     QTimer m_hour, m_calm;
     QFileSystemWatcher m_watcher;
     QPointer<QProcess> m_worker;
+    QPointer<Tracker> m_tracker;
     QStringList m_after; // what to look at when the worker is done
     QHash<uint, QString> m_shown;
     qint64 m_next = 0;

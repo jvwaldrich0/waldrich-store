@@ -12,6 +12,7 @@
 #include <QJsonDocument>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QDBusObjectPath>
 #include <QTemporaryDir>
 #include <QTest>
 #include <csignal>
@@ -49,6 +50,40 @@ public:
 
 public Q_SLOTS:
     Q_SCRIPTABLE void Show(const QString &page) { pages << page; }
+};
+
+// Plasma's list of running jobs, with one place in it
+class Desk : public QObject
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.kde.JobViewServerV2")
+
+public:
+    QVariantMap about;
+    int asked = 0;
+
+public Q_SLOTS:
+    Q_SCRIPTABLE QDBusObjectPath requestView(const QString &, int can, const QVariantMap &hints)
+    {
+        ++asked;
+        about = hints;
+        about[u"can"_s] = can;
+        return QDBusObjectPath(u"/view"_s);
+    }
+};
+
+class View : public QObject
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.kde.JobViewV3")
+
+public:
+    QVariantMap last;
+    QList<uint> ended;
+
+public Q_SLOTS:
+    Q_SCRIPTABLE void update(const QVariantMap &what) { last = what; }
+    Q_SCRIPTABLE void terminate(uint code, const QString &, const QVariantMap &) { ended << code; }
 };
 
 static const QString Digest = QStringLiteral("a").repeated(64);
@@ -348,6 +383,38 @@ private Q_SLOTS:
         QTRY_COMPARE(window.pages, QStringList{u"updates"_s});
         bus.unregisterService(u"io.github.jvwaldrich0.VitroStore.Window"_s);
         bus.unregisterObject(u"/Window"_s);
+    }
+    void theDesktopSeesIt() // while the window is closed
+    {
+        Place place;
+        place.write(u"hold"_s, "");
+        Desk desk;
+        View view;
+        Window window;
+        auto bus = QDBusConnection::sessionBus();
+        QVERIFY(bus.registerObject(u"/JobViewServer"_s, &desk, QDBusConnection::ExportScriptableContents) && bus.registerObject(u"/view"_s, &view, QDBusConnection::ExportScriptableContents) && bus.registerObject(u"/Window"_s, &window, QDBusConnection::ExportScriptableContents) && bus.registerService(u"org.kde.kuiserver"_s));
+        Service service(place.around());
+        QCOMPARE(service.Start(compact(Place::steps({u"arch"_s}))), QString());
+        QTRY_COMPARE(view.last[u"percent"_s].toInt(), 50);
+        QCOMPARE(view.last[u"title"_s].toString(), u"Install x"_s);
+        QCOMPARE(desk.about[u"vitroJob"_s].toString(), u"install"_s);
+        QCOMPARE(desk.about[u"can"_s].toInt(), 0); // stopping is for the window, which knows when it may
+        QFile::remove(place.dir.filePath(u"hold"_s));
+        QTRY_COMPARE(view.ended, QList<uint>{1}); // the service tells how it ended
+        QTRY_COMPARE(m_bell.titles.size(), 1);
+        // an open window shows it itself
+        place.write(u"hold"_s, "");
+        QVERIFY(bus.registerService(u"io.github.jvwaldrich0.VitroStore.Window"_s));
+        QCOMPARE(service.Start(compact(Place::steps({u"arch"_s}))), QString());
+        QTRY_COMPARE(QJsonDocument::fromJson(service.State().toUtf8())[u"percent"_s].toInt(), 50);
+        QTest::qWait(700);
+        QCOMPARE(desk.asked, 1);
+        QFile::remove(place.dir.filePath(u"hold"_s));
+        QTRY_VERIFY(!QJsonDocument::fromJson(service.State().toUtf8())[u"job"_s][u"active"_s].toBool());
+        for (const QString &name : {u"io.github.jvwaldrich0.VitroStore.Window"_s, u"org.kde.kuiserver"_s})
+            bus.unregisterService(name);
+        for (const QString &path : {u"/JobViewServer"_s, u"/view"_s, u"/Window"_s})
+            bus.unregisterObject(path);
     }
     void looksByItself_data()
     {
