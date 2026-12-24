@@ -1,0 +1,11 @@
+<component type="desktop-application"><id>org.example.Paint.desktop</id><pkgname>paint</pkgname>
+<name>Paint</name><name xml:lang="pt_BR">Pintura</name><summary>Draw things</summary><summary xml:lang="pt">Desenhe coisas</summary>
+<keywords><keyword>sketch</keyword><keyword xml:lang="pt">rabisco</keyword></keywords><categories><category>Graphics</category></categories>
+<project_license>GPL-3.0-or-later</project_license><developer id="x"><name>Painters</name></developer>
+<icon type="cached" width="64" height="64">paint_small.png</icon><icon type="cached" width="128" height="128">paint.png</icon><icon type="cached" width="96" height="96">../../secret.png</icon>
+<url type="homepage">https://paint.example.org</url><url type="help">javascript:alert(1)</url><url type="faq">file:///etc/passwd</url>
+<launchable type="desktop-id">org.example.Paint.desktop</launchable>
+<description><p>It is <em>good</em>.</p><script>evil()</script><ul><li>One</li><li>Two</li></ul><p><img src="http://tracker/x.png"/>Three &lt;b&gt;</p></description><description xml:lang="pt"><p>É bom.</p></description>
+<screenshots><screenshot><caption>One</caption><image type="source" width="1600">https://p.example.org/big.png</image><image type="thumbnail" width="224">https://p.example.org/224.png</image><image type="thumbnail" width="752">https://p.example.org/752.png</image></screenshot>
+<screenshot><image type="source">http://p.example.org/plain.png</image></screenshot><screenshot><image type="source">file:///etc/shadow</image></screenshot></screenshots>
+<releases><release version="2.0" timestamp="1700000000"><description><p>New</p></description></release><release version="1.0" date="2020-01-02"/></releases></component>

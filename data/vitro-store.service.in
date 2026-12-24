@@ -1,0 +1,17 @@
+[Unit]
+Description=Vitro Store: looks for updates and installs what it was told to
+# whatever ends it, it comes back
+StartLimitIntervalSec=0
+
+[Service]
+Type=dbus
+BusName=@APP_ID@
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-stored
+Restart=always
+RestartSec=1
+UMask=0077
+# what installs a Flatpak is a process of its own, and goes on when this service is started again
+KillMode=process
+
+[Install]
+WantedBy=graphical-session.target

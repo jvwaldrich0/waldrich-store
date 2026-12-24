@@ -1,0 +1,2 @@
+<component type="desktop"><id>org.example.Paint</id><name>Paint</name><summary>Draw</summary><bundle type="flatpak" runtime="r/x/1">app/org.example.Paint/x86_64/stable</bundle>
+<releases><release version="2.1" timestamp="1800000000"/></releases><custom><value key="flathub::verification::verified">true</value></custom></component>

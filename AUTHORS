@@ -1,0 +1,9 @@
+Joao V. Waldrich <contact@waldrich.lu>
+
+The look and the window come from the other Vitro apps, by the same author.
+Glyphs from Material Symbols, by Google (Apache-2.0, see LICENSES/material-symbols.txt)
+Used as libraries: Qt (LGPL-3.0), KWindowSystem (KDE, LGPL-2.1-or-later), libalpm (pacman, GPL-2.0-or-later), libflatpak (LGPL-2.1-or-later), libfwupd (LGPL-2.1-or-later), libsystemd (LGPL-2.1-or-later), OpenSSL (Apache-2.0) and zlib (Zlib).
+
+The descriptions of the apps come from the AppStream lists of Arch Linux and of the Flatpak sources of each computer, and the pictures from where those lists say. None of them is here: the apps in the pictures of the README and in the tests are invented.
+
+Looking for updates on a copy of the databases follows what checkupdates (pacman-contrib) does. What the app does was compared with Discover (KDE). No code of theirs is here.
