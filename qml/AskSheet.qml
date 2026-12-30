@@ -9,7 +9,7 @@ Sheet {
     property var answers: [] // [{ name, note, glyph, danger, act }]
     z: 40
     light: true
-    cardWidth: 420
+    cardWidth: Theme.px(420)
     onDismissed: app.rest()
     function ask(title, text, answers, glyph) {
         sheet.title = title;
@@ -18,7 +18,7 @@ Sheet {
         sheet.glyph = glyph ?? "";
         open = true;
     }
-    Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; text: sheet.text; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 13 }
+    Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; text: sheet.text; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(13) }
     Repeater {
         id: all
         model: sheet.answers
@@ -28,7 +28,7 @@ Sheet {
             required property int index
             function choose() { sheet.open = false; sheet.app.rest(); modelData.act(); }
             width: parent.width
-            height: Math.max(42, words.height + 20)
+            height: Math.max(Theme.px(42), words.height + 20)
             radius: 12
             color: area.containsMouse ? Theme.hover : Theme.action
             border.width: activeFocus ? 2 : 0
@@ -44,15 +44,15 @@ Sheet {
             Keys.onSpacePressed: choose()
             Keys.onDownPressed: all.itemAt(index + 1)?.forceActiveFocus()
             Keys.onUpPressed: all.itemAt(index - 1)?.forceActiveFocus()
-            Glyph { visible: name !== ""; x: 13; anchors.verticalCenter: parent.verticalCenter; size: 17; name: answer.modelData.glyph ?? ""; color: answer.modelData.danger ? Theme.danger : Theme.dim }
+            Glyph { visible: name !== ""; x: 13; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(17); name: answer.modelData.glyph ?? ""; color: answer.modelData.danger ? Theme.danger : Theme.dim }
             Column {
                 id: words
-                x: answer.modelData.glyph ? 40 : 14
+                x: answer.modelData.glyph ? 23 + Theme.px(17) : 14
                 width: parent.width - x - 12
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 2
-                Text { width: parent.width; wrapMode: Text.Wrap; text: answer.modelData.name; textFormat: Text.PlainText; color: answer.modelData.danger ? Theme.danger : Theme.text; font.pixelSize: 13; font.weight: Font.Medium }
-                Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: answer.modelData.note ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
+                Text { width: parent.width; wrapMode: Text.Wrap; text: answer.modelData.name; textFormat: Text.PlainText; color: answer.modelData.danger ? Theme.danger : Theme.text; font.pixelSize: Theme.px(13); font.weight: Font.Medium }
+                Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: answer.modelData.note ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11) }
             }
             MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: answer.choose() }
         }

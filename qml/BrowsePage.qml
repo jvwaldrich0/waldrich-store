@@ -6,11 +6,11 @@ Flickable {
     id: page
     required property var app
     readonly property var home: app.store.home
-    readonly property int columns: Math.max(1, Math.floor(width / 270))
+    readonly property int columns: Math.max(1, Math.floor(width / Theme.px(270)))
     contentHeight: all.height + 20
     clip: true
     boundsBehavior: Flickable.StopAtBounds
-    component Head: Text { textFormat: Text.PlainText; width: all.width; topPadding: 14; bottomPadding: 6; leftPadding: 6; elide: Text.ElideRight; color: Theme.text; font { pixelSize: 16; weight: Font.DemiBold } }
+    component Head: Text { textFormat: Text.PlainText; width: all.width; topPadding: 14; bottomPadding: 6; leftPadding: 6; elide: Text.ElideRight; color: Theme.text; font { pixelSize: Theme.px(16); weight: Font.DemiBold } }
     component Shelf: Grid {
         id: shelf
         property var apps: []
@@ -46,14 +46,14 @@ Flickable {
         Grid {
             id: tiles
             width: parent.width
-            columns: Math.max(2, Math.floor(width / 190))
+            columns: Math.max(2, Math.floor(width / Theme.px(190)))
             Repeater {
                 model: page.app.store.groups
                 Item {
                     id: tile
                     required property var modelData
                     width: Math.floor(tiles.width / tiles.columns)
-                    height: 58
+                    height: Theme.px(58)
                     activeFocusOnTab: true
                     Accessible.role: Accessible.Button
                     Accessible.name: modelData.name
@@ -67,11 +67,11 @@ Flickable {
                         color: over.containsMouse ? Theme.hover : Theme.card
                         border.width: tile.activeFocus ? 2 : 1
                         border.color: tile.activeFocus ? Theme.accent : Theme.edge
-                        Rectangle { x: 9; anchors.verticalCenter: parent.verticalCenter; width: 32; height: 32; radius: 10; color: Qt.alpha(Theme.accent, 0.16); Glyph { anchors.centerIn: parent; size: 18; name: tile.modelData.glyph; color: Theme.accent } }
+                        Rectangle { id: sign; x: 9; anchors.verticalCenter: parent.verticalCenter; width: Theme.px(32); height: width; radius: 10; color: Qt.alpha(Theme.accent, 0.16); Glyph { anchors.centerIn: parent; size: Theme.px(18); name: tile.modelData.glyph; color: Theme.accent } }
                         Column {
-                            anchors { left: parent.left; leftMargin: 51; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
-                            Text { textFormat: Text.PlainText; width: parent.width; elide: Text.ElideRight; text: tile.modelData.name; color: Theme.text; font { pixelSize: 13; weight: Font.Medium } }
-                            Text { textFormat: Text.PlainText; width: parent.width; elide: Text.ElideRight; text: qsTr("%n app(s)", "", tile.modelData.count); color: Theme.dim; font.pixelSize: 11 }
+                            anchors { left: sign.right; leftMargin: 10; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                            Text { textFormat: Text.PlainText; width: parent.width; elide: Text.ElideRight; text: tile.modelData.name; color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.Medium } }
+                            Text { textFormat: Text.PlainText; width: parent.width; elide: Text.ElideRight; text: qsTr("%n app(s)", "", tile.modelData.count); color: Theme.dim; font.pixelSize: Theme.px(11) }
                         }
                         MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; onClicked: page.app.showGroup(tile.modelData.id, tile.modelData.name) }
                     }
@@ -80,7 +80,7 @@ Flickable {
         }
         Head { visible: fresh.visible; text: qsTr("New versions") }
         Shelf { id: fresh; visible: apps.length > 0; dates: true; apps: page.home.fresh ?? [] }
-        Text { width: parent.width; topPadding: 14; leftPadding: 6; wrapMode: Text.Wrap; text: qsTr("From %1. There are no ratings here: nobody is asked what you look at.").arg(page.app.store.sources.join(", ")); textFormat: Text.PlainText; color: Theme.faint; font.pixelSize: 11 }
+        Text { width: parent.width; topPadding: 14; leftPadding: 6; wrapMode: Text.Wrap; text: qsTr("From %1. There are no ratings here: nobody is asked what you look at.").arg(page.app.store.sources.join(", ")); textFormat: Text.PlainText; color: Theme.faint; font.pixelSize: Theme.px(11) }
     }
     Thumb { list: page }
 }

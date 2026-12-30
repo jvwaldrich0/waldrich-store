@@ -28,5 +28,5 @@ Rectangle {
     Accessible.name: one.text || qsTr("Picture %1").arg(at + 1)
     MouseArea { anchors.fill: parent; hoverEnabled: true; onClicked: view.hide(); onWheel: wheel => view.go(wheel.angleDelta.y > 0 ? -1 : 1) }
     Image { anchors { fill: parent; margins: 40; bottomMargin: 64 } asynchronous: true; mipmap: true; fillMode: Image.PreserveAspectFit; source: view.visible ? view.one.large || (view.one.small ?? "") : "" }
-    Text { anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 24 } horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: (view.one.text ? view.one.text + "  ·  " : "") + (view.at + 1) + " / " + view.all.length; textFormat: Text.PlainText; color: "#f5f5f7"; font.pixelSize: 13 }
+    Text { anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 24 } horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: (view.one.text ? view.one.text + "  ·  " : "") + (view.at + 1) + " / " + view.all.length; textFormat: Text.PlainText; color: "#f5f5f7"; font.pixelSize: Theme.px(13) }
 }

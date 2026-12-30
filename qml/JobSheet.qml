@@ -12,7 +12,7 @@ Sheet {
     readonly property int percent: store.state.percent ?? -1
     property bool logged: false
     light: true
-    cardWidth: 540
+    cardWidth: Theme.px(540)
     glyph: active ? "download" : result === "done" ? "check-circle" : result === "stopped" ? "stop" : "error"
     tint: active ? Theme.accent : result === "done" ? Theme.good : result === "failed" || result === "broken" ? Theme.danger : Theme.warning
     title: active ? store.state.title ?? "" : result ? store.result(result) : qsTr("Nothing is being done")
@@ -22,7 +22,7 @@ Sheet {
     onDismissed: { if (!active && result) store.tell("Forget"); app.rest(); }
     onAccepted: dismiss()
     onActiveChanged: if (!active && open && logged) store.readLog()
-    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
 
     Column {
         visible: sheet.active
@@ -31,9 +31,9 @@ Sheet {
         Meter { width: parent.width; height: 8; part: Math.max(0, sheet.percent) / 100 }
         Item {
             width: parent.width
-            height: 16
-            Text { width: parent.width - 60; elide: Text.ElideMiddle; text: sheet.job.what ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
-            Text { textFormat: Text.PlainText; anchors.right: parent.right; text: sheet.percent >= 0 ? sheet.percent + " %" : ""; color: Theme.dim; font { pixelSize: 11; features: ({ "tnum": 1 }) } }
+            height: Theme.px(16)
+            Text { width: parent.width - Theme.px(60); elide: Text.ElideMiddle; text: sheet.job.what ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11) }
+            Text { textFormat: Text.PlainText; anchors.right: parent.right; text: sheet.percent >= 0 ? sheet.percent + " %" : ""; color: Theme.dim; font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) } }
         }
         Words { text: sheet.job.asking ? qsTr("The desktop asks for your password.") : sheet.job.stoppable ? qsTr("You can close this window: it goes on. Until now nothing was changed, so it can be stopped.") : qsTr("You can close this window: it goes on. Now it can't be stopped any more, and the computer waits for it before it turns off.") }
     }
@@ -48,9 +48,9 @@ Sheet {
             Item {
                 visible: (sheet.job.steps ?? []).length > 1
                 width: parent.width
-                height: 20
-                Glyph { y: 2; size: 16; name: step.modelData.result === "done" ? "check-circle" : "error"; color: step.modelData.result === "done" ? Theme.good : Theme.warning }
-                Text { x: 24; width: parent.width - 24; height: 20; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: step.modelData.title + ": " + (step.modelData.result ? sheet.store.result(step.modelData.result) : qsTr("not started")); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
+                height: Theme.px(20)
+                Glyph { y: 2; size: Theme.px(16); name: step.modelData.result === "done" ? "check-circle" : "error"; color: step.modelData.result === "done" ? Theme.good : Theme.warning }
+                Text { x: 8 + Theme.px(16); width: parent.width - x; height: parent.height; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: step.modelData.title + ": " + (step.modelData.result ? sheet.store.result(step.modelData.result) : qsTr("not started")); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
             }
             Repeater {
                 model: step.details.problems ?? []
@@ -77,7 +77,7 @@ Sheet {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             onContentHeightChanged: contentY = Math.max(0, contentHeight - height)
-            TextEdit { id: text; width: lines.width - 6; readOnly: true; selectByMouse: true; wrapMode: TextEdit.Wrap; textFormat: TextEdit.PlainText; text: sheet.store.log || qsTr("Nothing was written yet."); color: Theme.text; selectionColor: Qt.alpha(Theme.accent, 0.5); font { family: "monospace"; pixelSize: 11 } Accessible.name: qsTr("The log") }
+            TextEdit { id: text; width: lines.width - 6; readOnly: true; selectByMouse: true; wrapMode: TextEdit.Wrap; textFormat: TextEdit.PlainText; text: sheet.store.log || qsTr("Nothing was written yet."); color: Theme.text; selectionColor: Qt.alpha(Theme.accent, 0.5); font { family: "monospace"; pixelSize: Theme.px(11) } Accessible.name: qsTr("The log") }
         }
         Thumb { list: lines }
         Timer { running: sheet.visible && sheet.logged && sheet.active; interval: 1000; repeat: true; onTriggered: sheet.store.readLog() }

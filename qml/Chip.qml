@@ -11,8 +11,8 @@ Rectangle {
     property bool enter: true // in a sheet Enter is for the sheet
     signal clicked
     implicitWidth: row.width + 22
-    implicitHeight: 28
-    radius: 14
+    implicitHeight: Theme.px(28)
+    radius: height / 2
     color: area.containsMouse ? Theme.hover : set ? Qt.alpha(tint, 0.14) : Theme.action
     Behavior on color { ColorAnimation { duration: Theme.quick } }
     scale: area.pressed ? 0.96 : 1
@@ -30,15 +30,15 @@ Rectangle {
         x: 11
         anchors.verticalCenter: parent.verticalCenter
         spacing: 6
-        Glyph { visible: chip.glyph !== ""; anchors.verticalCenter: parent.verticalCenter; name: chip.glyph; size: 15; color: chip.set ? chip.tint : Theme.dim }
+        Glyph { visible: chip.glyph !== ""; anchors.verticalCenter: parent.verticalCenter; name: chip.glyph; size: Theme.px(15); color: chip.set ? chip.tint : Theme.dim }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(implicitWidth, 200)
+            width: Math.min(implicitWidth, Theme.px(200))
             elide: Text.ElideRight
             text: chip.text
             textFormat: Text.PlainText
             color: chip.set ? Theme.text : Theme.dim
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
     }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: chip.clicked() }

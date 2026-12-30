@@ -64,7 +64,6 @@ class Store : public QObject
     QML_ANONYMOUS
     Q_PROPERTY(Review *review READ review CONSTANT)
     Q_PROPERTY(Rows *rows READ rows CONSTANT)
-    Q_PROPERTY(qreal pace READ pace CONSTANT)
     Q_PROPERTY(bool ready READ ready NOTIFY catalogChanged) // there is a list of apps
     Q_PROPERTY(bool reading READ reading NOTIFY catalogChanged) // a newer one is being read
     Q_PROPERTY(QVariantList groups READ groups NOTIFY catalogChanged) // [{id, name, glyph, count}]
@@ -89,7 +88,6 @@ public:
 
     Review *review() { return &m_review; }
     Rows *rows() { return &m_rows; }
-    qreal pace() const;
     bool ready() const { return !m_data.apps.isEmpty() || !m_packages.isEmpty(); }
     bool reading() const { return m_building.isRunning(); }
     QVariantList groups() const;

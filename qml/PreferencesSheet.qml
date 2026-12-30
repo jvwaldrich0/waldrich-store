@@ -12,14 +12,14 @@ Sheet {
     subtitle: "Store " + Qt.application.version
     onAccepted: open = false
     onDismissed: app.rest()
-    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
     component Line: Item {
         id: line
         property string name
         property string option
         width: parent.width
-        height: 24
-        Text { textFormat: Text.PlainText; anchors { left: parent.left; right: toggle.left; rightMargin: 8; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: line.name; color: Theme.text; font.pixelSize: 13 }
+        height: Theme.px(24)
+        Text { textFormat: Text.PlainText; anchors { left: parent.left; right: toggle.left; rightMargin: 8; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: line.name; color: Theme.text; font.pixelSize: Theme.px(13) }
         Toggle { id: toggle; enabled: sheet.there; anchors { right: parent.right; verticalCenter: parent.verticalCenter } label: line.name; on: sheet.options[line.option] === true; onToggled: on => sheet.app.store.tell("Set", [line.option, on ? 1 : 0]) }
     }
     Rectangle {

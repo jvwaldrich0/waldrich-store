@@ -16,9 +16,9 @@ Column {
             readonly property bool dot: modelData.kind === "li"
             width: blocks.width
             height: words.height
-            Text { textFormat: Text.PlainText; visible: line.dot; x: 4; text: "•"; color: Theme.dim; font.pixelSize: 13 }
+            Text { textFormat: Text.PlainText; visible: line.dot; x: 4; text: "•"; color: Theme.dim; font.pixelSize: Theme.px(13) }
             Rectangle { visible: line.modelData.kind === "code"; anchors { fill: words; margins: -6 } radius: 8; color: Theme.field; border.color: Theme.edge }
-            Text { id: words; x: line.dot ? 18 : line.modelData.kind === "code" ? 6 : 0; width: parent.width - x * (line.dot ? 1 : 2); wrapMode: Text.Wrap; lineHeight: 1.18; text: line.modelData.text; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 13; family: line.modelData.kind === "code" ? "monospace" : Qt.application.font.family } }
+            Text { id: words; x: line.dot ? Theme.px(18) : line.modelData.kind === "code" ? 6 : 0; width: parent.width - x * (line.dot ? 1 : 2); wrapMode: Text.Wrap; lineHeight: 1.18; text: line.modelData.text; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(13); family: line.modelData.kind === "code" ? "monospace" : Qt.application.font.family } }
         }
     }
 }
