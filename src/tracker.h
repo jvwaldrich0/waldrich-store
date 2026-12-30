@@ -7,7 +7,7 @@
 #include <QVariantMap>
 
 // Tells the desktop how a change goes while the window is closed, by the way of KDE's own jobs: Plasma shows it with its
-// copies and downloads, and Dynamic Island on its pill. How it ended is told by the service, so nobody tells it twice.
+// copies and downloads, and Waldrich Island on its pill. How it ended is told by the service, so nobody tells it twice.
 class Tracker : public QObject
 {
     Q_OBJECT

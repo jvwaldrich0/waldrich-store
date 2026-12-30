@@ -912,7 +912,7 @@ Lock lock(const Conf &conf, const std::string &proc)
             std::getline(std::ifstream(proc + '/' + id + "/cmdline"), argv0, '\0');
             if (argv0.substr(argv0.rfind('/') + 1) == "waldrich-store-engine") {
                 out.held = true;
-                out.by = name;
+                out.by = "waldrich-store-engine";
             }
             continue;
         }
