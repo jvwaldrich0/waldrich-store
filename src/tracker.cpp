@@ -13,7 +13,7 @@ static const QString Server = u"org.kde.kuiserver"_s, View = u"org.kde.JobViewV3
 
 Tracker::Tracker(const QString &kind, const QString &title, QObject *parent)
     : QObject(parent)
-    , m_about{{u"title"_s, title}, {u"vitroJob"_s, kind}, {u"descriptionLabel1"_s, u"Store"_s}, {u"descriptionValue1"_s, title}, {u"percent"_s, 0u}}
+    , m_about{{u"title"_s, title}, {u"waldrichJob"_s, kind}, {u"descriptionLabel1"_s, u"Store"_s}, {u"descriptionValue1"_s, title}, {u"percent"_s, 0u}}
 {
     m_wait.setSingleShot(true); // what is done in a moment isn't worth a notice
     connect(&m_wait, &QTimer::timeout, this, &Tracker::begin);

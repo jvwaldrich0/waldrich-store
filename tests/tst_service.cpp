@@ -397,7 +397,7 @@ private Q_SLOTS:
         QCOMPARE(service.Start(compact(Place::steps({u"arch"_s}))), QString());
         QTRY_COMPARE(view.last[u"percent"_s].toInt(), 50);
         QCOMPARE(view.last[u"title"_s].toString(), u"Install x"_s);
-        QCOMPARE(desk.about[u"vitroJob"_s].toString(), u"install"_s);
+        QCOMPARE(desk.about[u"waldrichJob"_s].toString(), u"install"_s);
         QCOMPARE(desk.about[u"can"_s].toInt(), 0); // stopping is for the window, which knows when it may
         QFile::remove(place.dir.filePath(u"hold"_s));
         QTRY_COMPARE(view.ended, QList<uint>{1}); // the service tells how it ended
