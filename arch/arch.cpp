@@ -901,10 +901,22 @@ Lock lock(const Conf &conf, const std::string &proc)
     for (const std::string &id : list(proc)) {
         if (id.find_first_not_of("0123456789") != id.npos)
             continue;
+        if (id == std::to_string(getpid()))
+            continue;
         std::string name;
         std::getline(std::ifstream(proc + '/' + id + "/comm"), name);
-        // comm is cut at 15 characters by the kernel: "waldrich-store-engine" shows as "waldrich-store-".
-        for (const char *one : {"pacman", "paru", "yay", "pamac-daemon", "packagekitd", "waldrich-store-"})
+        // comm is cut at 15 characters by the kernel: "waldrich-store-engine" shows as "waldrich-store-", as does
+        // the worker. So our engine is known by the name in the command line, not by comm.
+        if (name == "waldrich-store-") {
+            std::string argv0;
+            std::getline(std::ifstream(proc + '/' + id + "/cmdline"), argv0, '\0');
+            if (argv0.substr(argv0.rfind('/') + 1) == "waldrich-store-engine") {
+                out.held = true;
+                out.by = name;
+            }
+            continue;
+        }
+        for (const char *one : {"pacman", "paru", "yay", "pamac-daemon", "packagekitd"})
             if (name == one) {
                 out.held = true;
                 out.by = name;
