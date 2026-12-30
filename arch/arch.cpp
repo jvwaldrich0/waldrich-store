@@ -903,7 +903,8 @@ Lock lock(const Conf &conf, const std::string &proc)
             continue;
         std::string name;
         std::getline(std::ifstream(proc + '/' + id + "/comm"), name);
-        for (const char *one : {"pacman", "paru", "yay", "pamac-daemon", "packagekitd", "waldrich-store-eng"})
+        // comm is cut at 15 characters by the kernel: "waldrich-store-engine" shows as "waldrich-store-".
+        for (const char *one : {"pacman", "paru", "yay", "pamac-daemon", "packagekitd", "waldrich-store-"})
             if (name == one) {
                 out.held = true;
                 out.by = name;

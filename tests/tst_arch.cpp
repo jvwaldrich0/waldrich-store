@@ -507,6 +507,13 @@ private Q_SLOTS:
         now = lock(repo.conf, repo.path("proc").toStdString());
         QVERIFY(now.held);
         QCOMPARE(now.by, std::string("pacman"));
+        // the engine, as the kernel cuts its name to 15 characters
+        Little other;
+        other.write("root/var/lib/pacman/db.lck", "");
+        other.write("proc/14/comm", "waldrich-store-\n");
+        now = lock(other.conf, other.path("proc").toStdString());
+        QVERIFY(now.held);
+        QCOMPARE(now.by, std::string("waldrich-store-"));
         QVERIFY(repo.there("root/var/lib/pacman/db.lck"));
     }
 
