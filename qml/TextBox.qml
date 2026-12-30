@@ -17,7 +17,7 @@ Rectangle {
     signal accepted
     signal edited
     implicitWidth: 200
-    implicitHeight: 40
+    implicitHeight: Theme.px(40)
     radius: 12
     color: Theme.field
     border.width: input.activeFocus ? 1.5 : 1
@@ -29,7 +29,7 @@ Rectangle {
         text: box.label
         textFormat: Text.PlainText
         color: Theme.dim
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
     }
     TextInput {
         id: input
@@ -41,7 +41,7 @@ Rectangle {
         color: Theme.text
         selectionColor: Qt.alpha(Theme.accent, 0.5)
         selectedTextColor: Theme.text
-        font.pixelSize: 14
+        font.pixelSize: Theme.px(14)
         font.family: box.fixed && !box.secret && text !== "" ? "monospace" : Qt.application.font.family
         font.features: ({ "tnum": 1 })
         echoMode: box.secret ? TextInput.Password : TextInput.Normal
@@ -52,7 +52,7 @@ Rectangle {
         onTextEdited: box.edited()
         onAccepted: box.accepted()
         onActiveFocusChanged: if (activeFocus) selectAll()
-        Text { x: input.leftPadding; visible: input.text === "" && input.preeditText === ""; width: parent.width - x; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; horizontalAlignment: input.horizontalAlignment; text: box.hint; textFormat: Text.PlainText; color: Theme.faint; font.pixelSize: 13 }
+        Text { x: input.leftPadding; visible: input.text === "" && input.preeditText === ""; width: parent.width - x; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; horizontalAlignment: input.horizontalAlignment; text: box.hint; textFormat: Text.PlainText; color: Theme.faint; font.pixelSize: Theme.px(13) }
         RegularExpressionValidator { id: digits; regularExpression: /[0-9]{0,12}/ }
     }
     Text {
@@ -61,7 +61,7 @@ Rectangle {
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         text: box.unit
         color: Theme.dim
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
     }
     MouseArea {
         anchors.fill: parent

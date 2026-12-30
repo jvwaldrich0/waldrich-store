@@ -15,7 +15,7 @@ Item {
         property bool on: false
         signal clicked
         width: all.width
-        height: 34
+        height: Theme.px(34)
         radius: 10
         color: on ? Qt.alpha(Theme.accent, Theme.dark ? 0.26 : 0.18) : area.containsMouse ? Theme.hover : "transparent"
         border.width: activeFocus ? 2 : 0
@@ -27,21 +27,21 @@ Item {
         Accessible.onPressAction: clicked()
         Keys.onSpacePressed: clicked()
         Keys.onReturnPressed: clicked()
-        Glyph { x: 9; y: 9; size: 16; name: row.glyph; color: row.on ? Theme.accent : Theme.dim }
-        Text { textFormat: Text.PlainText; x: 34; width: parent.width - 44 - (dot.visible ? dot.width + 4 : 0); height: 34; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: row.name; color: Theme.text; font.pixelSize: 13 }
+        Glyph { x: 9; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(16); name: row.glyph; color: row.on ? Theme.accent : Theme.dim }
+        Text { textFormat: Text.PlainText; x: 18 + Theme.px(16); width: parent.width - x - 10 - (dot.visible ? dot.width + 4 : 0); height: parent.height; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: row.name; color: Theme.text; font.pixelSize: Theme.px(13) }
         Rectangle {
             id: dot
             visible: row.badge > 0
             anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
-            width: Math.max(20, count.implicitWidth + 12)
-            height: 18
-            radius: 9
+            width: Math.max(Theme.px(20), count.implicitWidth + 12)
+            height: Theme.px(18)
+            radius: height / 2
             color: Theme.accent
-            Text { textFormat: Text.PlainText; id: count; anchors.centerIn: parent; text: row.badge; color: "#ffffff"; font { pixelSize: 11; weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
+            Text { textFormat: Text.PlainText; id: count; anchors.centerIn: parent; text: row.badge; color: Theme.accentText; font { pixelSize: Theme.px(11); weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
         }
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: row.clicked() }
     }
-    component Head: Text { textFormat: Text.PlainText; width: all.width; height: 32; leftPadding: 10; bottomPadding: 6; verticalAlignment: Text.AlignBottom; elide: Text.ElideRight; color: Theme.dim; font { pixelSize: 11; weight: Font.DemiBold } }
+    component Head: Text { textFormat: Text.PlainText; width: all.width; height: Theme.px(32); leftPadding: 10; bottomPadding: 6; verticalAlignment: Text.AlignBottom; elide: Text.ElideRight; color: Theme.dim; font { pixelSize: Theme.px(11); weight: Font.DemiBold } }
 
     Flickable {
         id: list
@@ -71,7 +71,7 @@ Item {
         readonly property bool ended: now.active === false && now.result !== undefined
         visible: now.active === true || ended
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-        height: 62
+        height: Theme.px(62)
         radius: 12
         color: over.containsMouse ? Theme.hover : Theme.card
         border.width: activeFocus ? 2 : 1
@@ -82,10 +82,10 @@ Item {
         Accessible.onPressAction: side.app.showJob()
         Keys.onSpacePressed: side.app.showJob()
         Keys.onReturnPressed: side.app.showJob()
-        Glyph { id: sign; x: 11; y: 11; size: 16; name: !job.ended ? "download" : job.now.result === "done" ? "check-circle" : "error"; color: !job.ended ? Theme.accent : job.now.result === "done" ? Theme.good : Theme.warning }
-        Text { id: title; anchors { left: sign.right; leftMargin: 9; right: parent.right; rightMargin: 10 } y: 9; elide: Text.ElideRight; text: job.state_.title ?? ""; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 12; weight: Font.DemiBold } }
-        Text { id: what; anchors { left: title.left; right: title.right } y: 26; elide: Text.ElideRight; text: job.ended ? side.store.result(job.now.result) : side.app.stage(job.now); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
-        Meter { visible: !job.ended; anchors { left: title.left; right: title.right } y: 47; height: 4; part: Math.max(0, job.state_.percent ?? 0) / 100 }
+        Glyph { id: sign; x: 11; y: Theme.px(11); size: Theme.px(16); name: !job.ended ? "download" : job.now.result === "done" ? "check-circle" : "error"; color: !job.ended ? Theme.accent : job.now.result === "done" ? Theme.good : Theme.warning }
+        Text { id: title; anchors { left: sign.right; leftMargin: 9; right: parent.right; rightMargin: 10 } y: Theme.px(9); elide: Text.ElideRight; text: job.state_.title ?? ""; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(12); weight: Font.DemiBold } }
+        Text { id: what; anchors { left: title.left; right: title.right } y: Theme.px(26); elide: Text.ElideRight; text: job.ended ? side.store.result(job.now.result) : side.app.stage(job.now); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11) }
+        Meter { visible: !job.ended; anchors { left: title.left; right: title.right } y: Theme.px(47); height: 4; part: Math.max(0, job.state_.percent ?? 0) / 100 }
         MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; onClicked: side.app.showJob() }
     }
 }

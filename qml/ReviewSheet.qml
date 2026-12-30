@@ -13,7 +13,7 @@ Sheet {
     property bool seen: false // the news
     readonly property bool can: it.ready && (manual.length === 0 || seen) && store.state.job?.active !== true
     open: it.open
-    cardWidth: 560
+    cardWidth: Theme.px(560)
     glyph: it.steps.some(s => s.removing) ? "delete" : "fact-check"
     tint: it.grave ? Theme.warning : Theme.accent
     title: it.title
@@ -22,7 +22,7 @@ Sheet {
     onDismissed: { it.close(); app.rest(); }
     onAccepted: if (can) store.start()
 
-    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.1; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.1; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
 
     Note {
         visible: sheet.store.state.engine === false && sheet.it.steps.some(s => s.kind === "arch")
@@ -40,15 +40,15 @@ Sheet {
             required property int index
             width: parent.width
             spacing: 10
-            Text { visible: sheet.it.steps.length > 1; width: parent.width; topPadding: step.index > 0 ? 8 : 0; text: step.modelData.title; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 14; weight: Font.DemiBold } }
+            Text { visible: sheet.it.steps.length > 1; width: parent.width; topPadding: step.index > 0 ? 8 : 0; text: step.modelData.title; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.DemiBold } }
             Rectangle { // while nobody knows yet
                 visible: step.modelData.busy
                 width: parent.width
-                height: 40
+                height: Theme.px(40)
                 radius: 12
                 color: Theme.row
-                Glyph { id: wheel; x: 12; anchors.verticalCenter: parent.verticalCenter; size: 16; name: "refresh"; color: Theme.dim; RotationAnimation on rotation { running: step.modelData.busy && sheet.visible; loops: Animation.Infinite; from: 0; to: 360; duration: 1100 } }
-                Text { textFormat: Text.PlainText; x: 38; width: parent.width - 48; height: 40; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: step.modelData.kind === "arch" ? qsTr("Asking pacman's library…") : step.modelData.kind === "flatpak" ? qsTr("Asking Flatpak…") : qsTr("Asking fwupd…"); color: Theme.dim; font.pixelSize: 12 }
+                Glyph { id: wheel; x: 12; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(16); name: "refresh"; color: Theme.dim; RotationAnimation on rotation { running: step.modelData.busy && sheet.visible && Theme.pace > 0; loops: Animation.Infinite; from: 0; to: 360; duration: 1100 } }
+                Text { textFormat: Text.PlainText; x: 22 + Theme.px(16); width: parent.width - x - 10; height: parent.height; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: step.modelData.kind === "arch" ? qsTr("Asking pacman's library…") : step.modelData.kind === "flatpak" ? qsTr("Asking Flatpak…") : qsTr("Asking fwupd…"); color: Theme.dim; font.pixelSize: Theme.px(12) }
             }
             Repeater {
                 model: step.modelData.problems
@@ -86,7 +86,7 @@ Sheet {
                                 required property var modelData
                                 readonly property bool on: modelData.name === choice.modelData.chosen
                                 width: options.width
-                                height: 32
+                                height: Theme.px(32)
                                 activeFocusOnTab: true
                                 Accessible.role: Accessible.RadioButton
                                 Accessible.name: modelData.name
@@ -94,8 +94,8 @@ Sheet {
                                 Accessible.onPressAction: pick()
                                 Keys.onSpacePressed: pick()
                                 function pick() { sheet.it.choose(step.index, choice.modelData.chosen, modelData.name); }
-                                Rectangle { y: 8; width: 16; height: 16; radius: 8; color: "transparent"; border.width: option.on ? 5 : 1.5; border.color: option.on || option.activeFocus ? Theme.accent : Theme.faint }
-                                Text { x: 26; width: parent.width - 26; height: 32; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: option.modelData.name + (option.modelData.text ? " — " + option.modelData.text : ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 12 }
+                                Rectangle { id: dot; anchors.verticalCenter: parent.verticalCenter; width: Theme.px(16); height: width; radius: width / 2; color: "transparent"; border.width: option.on ? Theme.px(5) : 1.5; border.color: option.on || option.activeFocus ? Theme.accent : Theme.faint }
+                                Text { x: dot.width + 10; width: parent.width - x; height: parent.height; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: option.modelData.name + (option.modelData.text ? " — " + option.modelData.text : ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(12) }
                                 MouseArea { anchors.fill: parent; onClicked: option.pick() }
                             }
                         }
@@ -123,9 +123,9 @@ Sheet {
                         spacing: 4
                         Item {
                             width: parent.width
-                            height: 20
-                            Glyph { y: 2; size: 16; name: group.modelData.glyph; color: group.modelData.strong ? Theme.warning : Theme.accent }
-                            Text { textFormat: Text.PlainText; x: 24; width: parent.width - 24; height: 20; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: group.modelData.name + " · " + group.many; color: Theme.text; font { pixelSize: 13; weight: Font.DemiBold } }
+                            height: Theme.px(20)
+                            Glyph { y: 2; size: Theme.px(16); name: group.modelData.glyph; color: group.modelData.strong ? Theme.warning : Theme.accent }
+                            Text { textFormat: Text.PlainText; x: 8 + Theme.px(16); width: parent.width - x; height: parent.height; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: group.modelData.name + " · " + group.many; color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.DemiBold } }
                         }
                         Repeater {
                             model: group.open ? group.modelData.items : group.modelData.items.slice(0, 5)
@@ -136,19 +136,19 @@ Sheet {
                                 spacing: 1
                                 Item {
                                     width: parent.width
-                                    height: 20
-                                    Text { id: named; x: 24; width: Math.min(implicitWidth, parent.width * 0.5); height: 20; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: line.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 12 }
-                                    Text { anchors { left: named.right; leftMargin: 8; right: parent.right; rightMargin: turn.visible ? 20 : 0 } height: 20; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignRight; elide: Text.ElideMiddle; text: line.modelData.note ?? ""; textFormat: Text.PlainText; color: Theme.dim; font { pixelSize: 11; features: ({ "tnum": 1 }) } }
+                                    height: Theme.px(20)
+                                    Text { id: named; x: 8 + Theme.px(16); width: Math.min(implicitWidth, parent.width * 0.5); height: parent.height; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: line.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(12) }
+                                    Text { anchors { left: named.right; leftMargin: 8; right: parent.right; rightMargin: turn.visible ? turn.width + 6 : 0 } height: parent.height; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignRight; elide: Text.ElideMiddle; text: line.modelData.note ?? ""; textFormat: Text.PlainText; color: Theme.dim; font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) } }
                                     Glyph { id: turn; visible: line.modelData.restart === true; anchors { right: parent.right; verticalCenter: parent.verticalCenter } size: 14; name: "restart-alt"; color: Theme.warning }
                                 }
                                 Repeater { // what a Flatpak may reach, or may reach now
                                     model: [...(line.modelData.permissions ?? []), ...(line.modelData.fresh ?? []).map(f => ({ text: qsTr("New: %1").arg(f.text), glyph: "warning", weight: 2 }))]
-                                    Row { id: may; required property var modelData; x: 24; width: lines.width - 24; spacing: 7; Glyph { size: 13; name: may.modelData.glyph; color: may.modelData.weight === 2 ? Theme.warning : Theme.dim } Text { width: parent.width - 20; wrapMode: Text.Wrap; text: may.modelData.text; textFormat: Text.PlainText; color: may.modelData.weight === 2 ? Theme.warning : Theme.dim; font.pixelSize: 11 } }
+                                    Row { id: may; required property var modelData; x: 8 + Theme.px(16); width: lines.width - x; spacing: 7; Glyph { size: Theme.px(13); name: may.modelData.glyph; color: may.modelData.weight === 2 ? Theme.warning : Theme.dim } Text { width: parent.width - 7 - Theme.px(13); wrapMode: Text.Wrap; text: may.modelData.text; textFormat: Text.PlainText; color: may.modelData.weight === 2 ? Theme.warning : Theme.dim; font.pixelSize: Theme.px(11) } }
                                 }
-                                Words { visible: text !== ""; x: 24; width: parent.width - 24; font.pixelSize: 11; text: [line.modelData.encryption ? qsTr("If the disk is encrypted with the key in this computer's chip (TPM), have the recovery key at hand: it may be asked for after this.") : "", line.modelData.power ? qsTr("It has to be plugged into the power supply.") : "", line.modelData.minutes > 0 ? qsTr("Takes about %n minute(s). Don't turn the computer off.", "", line.modelData.minutes) : ""].filter(t => t).join(" ") }
+                                Words { visible: text !== ""; x: 8 + Theme.px(16); width: parent.width - x; font.pixelSize: Theme.px(11); text: [line.modelData.encryption ? qsTr("If the disk is encrypted with the key in this computer's chip (TPM), have the recovery key at hand: it may be asked for after this.") : "", line.modelData.power ? qsTr("It has to be plugged into the power supply.") : "", line.modelData.minutes > 0 ? qsTr("Takes about %n minute(s). Don't turn the computer off.", "", line.modelData.minutes) : ""].filter(t => t).join(" ") }
                             }
                         }
-                        PillButton { visible: !group.open; x: 24; implicitHeight: 26; text: qsTr("Show all %1").arg(group.many); onClicked: group.open = true }
+                        PillButton { visible: !group.open; x: 8 + Theme.px(16); implicitHeight: Theme.px(26); text: qsTr("Show all %1").arg(group.many); onClicked: group.open = true }
                     }
                 }
             }
@@ -165,7 +165,7 @@ Sheet {
                     y: 10
                     width: parent.width - 28
                     spacing: 2
-                    Text { textFormat: Text.PlainText; width: parent.width; bottomPadding: 4; wrapMode: Text.Wrap; text: qsTr("Works without these, and does more with them"); color: Theme.text; font { pixelSize: 13; weight: Font.DemiBold } }
+                    Text { textFormat: Text.PlainText; width: parent.width; bottomPadding: 4; wrapMode: Text.Wrap; text: qsTr("Works without these, and does more with them"); color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.DemiBold } }
                     Repeater {
                         model: step.modelData.optionals.slice(0, 25)
                         Item {
@@ -173,9 +173,9 @@ Sheet {
                             required property var modelData
                             readonly property bool on: step.modelData.groups.some(g => g.items.some(i => i.name === modelData.name))
                             width: extras.width
-                            height: Math.max(28, named_.implicitHeight + 8)
-                            Tick { y: 4; on: extra.on; enabled: !step.modelData.busy; label: extra.modelData.name; onToggled: on => sheet.it.extra(step.index, extra.modelData.name, on) }
-                            Text { id: named_; x: 30; width: parent.width - 30; anchors.verticalCenter: parent.verticalCenter; wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight; text: extra.modelData.name + (extra.modelData.text ? " — " + extra.modelData.text : ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 12 }
+                            height: Math.max(Theme.px(28), named_.implicitHeight + 8)
+                            Tick { id: tick; y: Theme.px(4); on: extra.on; enabled: !step.modelData.busy; label: extra.modelData.name; onToggled: on => sheet.it.extra(step.index, extra.modelData.name, on) }
+                            Text { id: named_; x: tick.width + 10; width: parent.width - x; anchors.verticalCenter: parent.verticalCenter; wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight; text: extra.modelData.name + (extra.modelData.text ? " — " + extra.modelData.text : ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(12) }
                         }
                     }
                 }
@@ -193,13 +193,13 @@ Sheet {
         visible: sheet.manual.length > 0
         width: parent.width
         spacing: 8
-        Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: qsTr("Read this before the update"); color: Theme.text; font { pixelSize: 14; weight: Font.DemiBold } }
+        Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: qsTr("Read this before the update"); color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.DemiBold } }
         Repeater { model: sheet.manual; NewsItem { required property var modelData; width: parent.width; app: sheet.app; it: modelData } }
         Item {
             width: parent.width
-            height: 28
-            Tick { id: read; y: 4; on: sheet.seen; label: qsTr("I read it"); onToggled: on => sheet.seen = on }
-            Text { textFormat: Text.PlainText; x: 30; width: parent.width - 30; anchors.verticalCenter: parent.verticalCenter; wrapMode: Text.Wrap; text: qsTr("I read it, and did what has to be done first"); color: Theme.text; font.pixelSize: 13; MouseArea { anchors.fill: parent; onClicked: sheet.seen = !sheet.seen } }
+            height: Math.max(Theme.px(28), done.implicitHeight)
+            Tick { id: read; y: Theme.px(4); on: sheet.seen; label: qsTr("I read it"); onToggled: on => sheet.seen = on }
+            Text { id: done; textFormat: Text.PlainText; x: read.width + 10; width: parent.width - x; anchors.verticalCenter: parent.verticalCenter; wrapMode: Text.Wrap; text: qsTr("I read it, and did what has to be done first"); color: Theme.text; font.pixelSize: Theme.px(13); MouseArea { anchors.fill: parent; onClicked: sheet.seen = !sheet.seen } }
         }
     }
     Note { visible: sheet.store.state.job?.active === true; width: parent.width; glyph: "info"; title: qsTr("Something else is being done"); text: qsTr("One change after the other. This can start when that is over.") }

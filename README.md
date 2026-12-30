@@ -111,10 +111,10 @@ Ratings and reviews, add-ons for Plasma (Discover has them), adding or removing 
 
 ## Install
 
-You need Arch Linux, Qt 6.9 or later, KWindowSystem 6, CMake and a C++20 compiler:
+You need Arch Linux, Qt 6.9 or later, KConfig and KWindowSystem 6, CMake and a C++20 compiler:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem flatpak fwupd
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem flatpak fwupd
 sudo pacman -S --needed archlinux-appstream-data   # names, icons and descriptions of the apps in the repositories
 git clone https://github.com/jvwaldrich0/waldrich-store
 cd waldrich-store

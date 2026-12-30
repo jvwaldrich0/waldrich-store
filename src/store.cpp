@@ -19,7 +19,6 @@
 #include <QJsonDocument>
 #include <QLocale>
 #include <QRegularExpression>
-#include <QSettings>
 #include <QStandardPaths>
 #include <QUrl>
 #include <QUrlQuery>
@@ -120,11 +119,6 @@ Store::~Store()
 {
     m_stop = true;
     m_building.waitForFinished();
-}
-
-qreal Store::pace() const
-{
-    return qBound(0.0, QSettings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + u"/kdeglobals"_s, QSettings::IniFormat).value(u"KDE/AnimationDurationFactor"_s, 1.0).toDouble(), 4.0);
 }
 
 void Store::ask(const QStringList &words, std::function<void(const QByteArray &)> answer)

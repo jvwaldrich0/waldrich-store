@@ -27,8 +27,8 @@ Item {
         anchors { fill: parent; topMargin: tools.height }
         clip: true
         model: page.app.store.rows
-        cellWidth: Math.floor((width - 8) / Math.max(1, Math.floor((width - 8) / 290)))
-        cellHeight: 88
+        cellWidth: Math.floor((width - 8) / Math.max(1, Math.floor((width - 8) / Theme.px(290))))
+        cellHeight: Theme.px(88)
         boundsBehavior: Flickable.StopAtBounds
         keyNavigationEnabled: true
         activeFocusOnTab: true
@@ -57,9 +57,9 @@ Item {
                 y: 14
                 width: parent.width
                 spacing: 8
-                Text { textFormat: Text.PlainText; visible: grid.count > 0 && page.app.store.more(); width: parent.width; horizontalAlignment: Text.AlignHCenter; text: qsTr("There is more. Another word makes the list shorter."); color: Theme.dim; font.pixelSize: 12 }
+                Text { textFormat: Text.PlainText; visible: grid.count > 0 && page.app.store.more(); width: parent.width; horizontalAlignment: Text.AlignHCenter; text: qsTr("There is more. Another word makes the list shorter."); color: Theme.dim; font.pixelSize: Theme.px(12) }
                 PillButton { anchors.horizontalCenter: parent.horizontalCenter; glyph: "forum"; text: qsTr("Search the AUR too"); onClicked: page.app.showAur(page.app.words) }
-                Text { textFormat: Text.PlainText; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: qsTr("There anybody can publish, and nobody checks it. The words that you search for are sent to aur.archlinux.org."); color: Theme.faint; font.pixelSize: 11 }
+                Text { textFormat: Text.PlainText; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: qsTr("There anybody can publish, and nobody checks it. The words that you search for are sent to aur.archlinux.org."); color: Theme.faint; font.pixelSize: Theme.px(11) }
             }
         }
     }

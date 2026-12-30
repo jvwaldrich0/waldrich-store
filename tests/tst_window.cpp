@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The real window over an invented store: by the keyboard and the mouse. Nothing starts before all of it was shown, and
 // what starts is what was shown. The service here only writes down what it was asked for.
+#include "desktop.h"
 #include "icons.h"
 #include "store.h"
 
+#include <KConfigGroup>
 #include <QApplication>
 #include <QClipboard>
 #include <QDBusConnection>
@@ -232,6 +234,14 @@ class TestWindow : public QObject
 {
     Q_OBJECT
 
+    QTemporaryDir m_config;
+    static void letters(int points) // as large as the desktop says
+    {
+        QFont font = QApplication::font();
+        font.setPointSize(points);
+        QApplication::setFont(font);
+    }
+
 private Q_SLOTS:
     void initTestCase()
     {
@@ -240,9 +250,14 @@ private Q_SLOTS:
         const auto bus = QDBusConnection::sessionBus();
         if (!bus.isConnected() || bus.interface()->isServiceRegistered(u"org.kde.KWin"_s) || bus.interface()->isServiceRegistered(QStringLiteral(APP_ID)))
             QSKIP("this needs a session bus of its own: dbus-run-session --config-file=tests/bus.conf");
+        qputenv("XDG_CONFIG_HOME", QFile::encodeName(m_config.path())); // the settings of the desktop aren't touched
         qInstallMessageHandler(hear);
     }
-    void init() { warnings.clear(); }
+    void init()
+    {
+        warnings.clear();
+        letters(10);
+    }
     void cleanup() { QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join(u'\n'))); }
 
     void searchAndInstallByKeyboard()
@@ -532,13 +547,18 @@ private Q_SLOTS:
     void sizes_data()
     {
         QTest::addColumn<QSize>("size");
-        QTest::newRow("narrow") << QSize(340, 480);
-        QTest::newRow("half") << QSize(700, 600);
-        QTest::newRow("wide") << QSize(1900, 1000);
+        QTest::addColumn<int>("points");
+        QTest::newRow("narrow") << QSize(340, 480) << 10;
+        QTest::newRow("half") << QSize(700, 600) << 10;
+        QTest::newRow("wide") << QSize(1900, 1000) << 10;
+        QTest::newRow("small text") << QSize(340, 480) << 8;
+        QTest::newRow("large text") << QSize(680, 480) << 20;
     }
     void sizes()
     {
         QFETCH(QSize, size);
+        QFETCH(int, points);
+        letters(points);
         Shop o;
         o.open();
         o.window->resize(size);
@@ -557,6 +577,28 @@ private Q_SLOTS:
             const QRectF at = item->mapRectToScene(QRectF(0, 0, item->width(), item->height()));
             QVERIFY2(QRectF(0, 0, size.width(), size.height()).contains(at), qPrintable(text));
         }
+    }
+
+    void textAndMovementFollowTheDesktop()
+    {
+        const auto speed = [](int factor) { KConfig(u"kdeglobals"_s).group(u"KDE"_s).writeEntry("AnimationDurationFactor", factor, KConfig::Notify); };
+        speed(1);
+        Shop o;
+        o.open();
+        auto *theme = o.engine->singletonInstance<QObject *>("WaldrichStore", "Theme");
+        const auto px = [&](int size) {
+            QVariant out;
+            QMetaObject::invokeMethod(theme, "px", Q_RETURN_ARG(QVariant, out), QVariant(size));
+            return out.toInt();
+        };
+        for (int size = 1; size < 700; ++size)
+            QCOMPARE(px(size), size);
+        QCOMPARE(theme->property("calm").toInt(), 200);
+        QCOMPARE(theme->property("accentText").value<QColor>(), QApplication::palette().color(QPalette::HighlightedText));
+        letters(20); // while it is open
+        QCOMPARE(px(13), 26);
+        speed(0);
+        QTRY_COMPARE(theme->property("calm").toInt(), 0);
     }
 };
 

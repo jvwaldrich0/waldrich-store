@@ -15,8 +15,8 @@ Window {
     property string sort: "name"
     readonly property bool awake: visibility !== Window.Minimized && visibility !== Window.Hidden
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool compact: width < 760 // the side comes over it
-    readonly property int sideWidth: compact ? 0 : 222
+    readonly property bool compact: width < Theme.px(760) // the side comes over it
+    readonly property int sideWidth: compact ? 0 : Theme.px(222)
     readonly property bool sheetOpen: [preferences, reviewing, working, question, picker, drawer, pictures].some(s => s.open)
     // what Arch wrote since everything was updated here the last time, and not older than three months
     readonly property var freshNews: (store.news.items ?? []).filter(n => n.at > Math.max(store.updates.last ?? 0, Date.now() / 1000 - 90 * 86400))
@@ -26,7 +26,7 @@ Window {
     title: (paged ? store.page.name ?? "" : heading) + " — Store"
     width: 1120
     height: 760
-    minimumWidth: 340
+    minimumWidth: Math.max(340, Theme.px(340))
     minimumHeight: 480
     visible: true
 
@@ -98,7 +98,7 @@ Window {
         return ({ preparing: qsTr("Getting ready"), downloading: qsTr("Downloading"), checking: qsTr("Checking"), changing: qsTr("Changing the packages"), finishing: qsTr("Finishing") })[job.stage] ?? "";
     }
 
-    Component.onCompleted: { Theme.pace = store.pace; rest(); }
+    Component.onCompleted: rest()
     Connections {
         target: window.store
         function onRefused(title, text) { question.ask(title, text, [], "error"); }
@@ -161,7 +161,7 @@ Window {
         id: beside
         active: !window.compact
         enabled: !window.sheetOpen // or Tab would leave the sheet
-        anchors { left: parent.left; leftMargin: 10; top: parent.top; topMargin: 50; bottom: parent.bottom; bottomMargin: 12 }
+        anchors { left: parent.left; leftMargin: 10; top: parent.top; topMargin: 33 + bar.height / 2; bottom: parent.bottom; bottomMargin: 12 }
         width: window.sideWidth - 20
         sourceComponent: Side { app: window }
     }
@@ -173,25 +173,25 @@ Window {
         Item { // where it is
             id: bar
             width: parent.width
-            height: 34
+            height: Theme.px(34)
             GlyphButton { id: backwards; visible: window.paged || window.view === "aur"; x: window.compact ? 74 : 0; y: 2; width: visible ? implicitWidth : 0; glyph: "arrow-back"; label: qsTr("Back"); onClicked: window.back() }
-            Text { id: heading_; visible: !window.compact; anchors { left: backwards.right; leftMargin: 6; right: find.left; rightMargin: 12 } height: 32; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: window.paged ? "" : window.heading; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 17; weight: Font.DemiBold } }
+            Text { id: heading_; visible: !window.compact; anchors { left: backwards.right; leftMargin: 6; right: find.left; rightMargin: 12 } height: Theme.px(32); verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; text: window.paged ? "" : window.heading; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(17); weight: Font.DemiBold } }
             TextBox {
                 id: find
                 anchors { right: tools.left; rightMargin: 8 }
-                width: window.compact ? tools.x - 8 - backwards.x - backwards.width - 6 : Math.min(340, main.width * 0.45)
-                height: 32
-                radius: 16
-                room: text ? 22 : 0
+                width: window.compact ? tools.x - 8 - backwards.x - backwards.width - 6 : Math.min(Theme.px(340), main.width * 0.45)
+                height: Theme.px(32)
+                radius: height / 2
+                room: text ? Theme.px(22) : 0
                 atRight: false
                 label: ""
-                input.leftPadding: 22
+                input.leftPadding: 6 + Theme.px(16)
                 hint: window.view === "installed" && !window.paged ? qsTr("Search what is installed") : qsTr("Search for apps and packages")
                 onEdited: soon.restart()
                 onAccepted: { soon.stop(); window.search(text); window.rest(); }
                 input.Keys.onDownPressed: window.rest()
-                Glyph { x: 11; anchors.verticalCenter: parent.verticalCenter; size: 16; name: "search"; color: Theme.dim }
-                GlyphButton { visible: find.text !== ""; anchors { right: parent.right; rightMargin: 3; verticalCenter: parent.verticalCenter } implicitWidth: 26; implicitHeight: 26; size: 14; glyph: "close"; label: qsTr("Clear"); onClicked: { find.text = ""; window.search(""); } }
+                Glyph { x: 11; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(16); name: "search"; color: Theme.dim }
+                GlyphButton { visible: find.text !== ""; anchors { right: parent.right; rightMargin: 3; verticalCenter: parent.verticalCenter } implicitWidth: Theme.px(26); implicitHeight: Theme.px(26); size: 14; glyph: "close"; label: qsTr("Clear"); onClicked: { find.text = ""; window.search(""); } }
                 Timer { id: soon; interval: 40; onTriggered: window.search(find.text) }
             }
             Row {
@@ -204,7 +204,7 @@ Window {
             }
         }
         Item {
-            anchors { fill: parent; topMargin: 46 }
+            anchors { fill: parent; topMargin: bar.height + 12 }
             BrowsePage { id: home; app: window; anchors.fill: parent; visible: window.view === "browse" && !window.paged }
             Loader { id: lists; anchors.fill: parent; active: ["group", "search", "installed"].includes(window.view) || item; visible: ["group", "search", "installed"].includes(window.view) && !window.paged; sourceComponent: ListPage { app: window } }
             Loader { id: news; anchors.fill: parent; active: window.view === "updates" || item; visible: window.view === "updates" && !window.paged; sourceComponent: UpdatesPage { app: window } }
@@ -213,7 +213,7 @@ Window {
             Empty { shown: !window.store.ready; y: 140; glyph: "storefront"; text: qsTr("Reading the list of apps for the first time. This takes some seconds.") }
         }
     }
-    WindowButtons { x: 18; y: 17.5; window: window }
+    WindowButtons { x: 18; y: 0.5 + bar.height / 2; window: window }
 
     Item { // the side over a narrow window
         id: drawer
@@ -231,7 +231,7 @@ Window {
         Rectangle {
             x: parent.width - width * drawer.shown - 8
             y: 8
-            width: 262
+            width: Math.min(parent.width - 16, Theme.px(262))
             height: parent.height - 16
             radius: 16
             opacity: drawer.shown

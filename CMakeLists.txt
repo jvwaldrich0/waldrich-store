@@ -13,6 +13,7 @@ set(ENGINE_DIR /usr/local/libexec/waldrich-store)
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS Concurrent DBus Network Quick Svg Widgets LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
+find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 find_package(PkgConfig REQUIRED)
 find_package(ZLIB REQUIRED)
@@ -45,9 +46,9 @@ file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
 set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_library(window STATIC)
 qt_add_qml_module(window URI WaldrichStore
-    SOURCES src/store.h src/store.cpp src/review.h src/review.cpp src/net.h src/net.cpp src/catalog.h src/catalog.cpp src/icons.h src/icons.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
+    SOURCES src/store.h src/store.cpp src/desktop.h src/desktop.cpp src/review.h src/review.cpp src/net.h src/net.cpp src/catalog.h src/catalog.cpp src/icons.h src/icons.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
-target_link_libraries(window PUBLIC work Qt6::Concurrent Qt6::DBus Qt6::Network Qt6::Quick Qt6::Svg Qt6::Widgets KF6::WindowSystem ZLIB::ZLIB)
+target_link_libraries(window PUBLIC work Qt6::Concurrent Qt6::DBus Qt6::Network Qt6::Quick Qt6::Svg Qt6::Widgets KF6::ConfigCore KF6::WindowSystem ZLIB::ZLIB)
 target_include_directories(window PUBLIC src)
 qt_add_executable(waldrich-store src/main.cpp)
 target_link_libraries(waldrich-store PRIVATE window windowplugin)

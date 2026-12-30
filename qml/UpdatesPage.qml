@@ -24,20 +24,20 @@ Flickable {
         property bool alone: false
         signal wanted
         width: parent.width
-        height: 44
+        height: Theme.px(44)
         AppIcon { id: icon; x: 14; anchors.verticalCenter: parent.verticalCenter; size: 28; app: ({ name: line.it_.title || line.it_.name, icon: line.it_.icon, theme: line.it_.theme, kind: line.it_.isApp || line.it_.app ? "app" : "package" }) }
         Column {
             anchors { left: icon.right; leftMargin: 12; right: side.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
-            Text { width: parent.width; elide: Text.ElideRight; text: line.it_.title || line.it_.name || ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
-            Text { width: parent.width; elide: Text.ElideRight; text: line.note; textFormat: Text.PlainText; color: Theme.dim; font { pixelSize: 11; features: ({ "tnum": 1 }) } }
+            Text { width: parent.width; elide: Text.ElideRight; text: line.it_.title || line.it_.name || ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
+            Text { width: parent.width; elide: Text.ElideRight; text: line.note; textFormat: Text.PlainText; color: Theme.dim; font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) } }
         }
         Row {
             id: side
             anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
             spacing: 8
-            Glyph { visible: line.it_.restart === true; anchors.verticalCenter: parent.verticalCenter; size: 16; name: "restart-alt"; color: Theme.warning; Accessible.role: Accessible.StaticText; Accessible.name: qsTr("Needs a restart") }
-            Text { textFormat: Text.PlainText; visible: line.it_.download > 0; anchors.verticalCenter: parent.verticalCenter; text: page.store.size(line.it_.download ?? 0); color: Theme.dim; font.pixelSize: 11 }
-            PillButton { visible: line.alone; enabled: !page.busy; implicitHeight: 28; text: qsTr("Update"); onClicked: line.wanted() }
+            Glyph { visible: line.it_.restart === true; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(16); name: "restart-alt"; color: Theme.warning; Accessible.role: Accessible.StaticText; Accessible.name: qsTr("Needs a restart") }
+            Text { textFormat: Text.PlainText; visible: line.it_.download > 0; anchors.verticalCenter: parent.verticalCenter; text: page.store.size(line.it_.download ?? 0); color: Theme.dim; font.pixelSize: Theme.px(11) }
+            PillButton { visible: line.alone; enabled: !page.busy; implicitHeight: Theme.px(28); text: qsTr("Update"); onClicked: line.wanted() }
         }
     }
     component Box: Rectangle {
@@ -53,17 +53,17 @@ Flickable {
         radius: 16
         color: Theme.card
         border.color: Theme.edge
-        Glyph { id: sign; x: 16; y: 17; size: 20; name: box.glyph; color: Theme.accent }
+        Glyph { id: sign; x: 16; y: 17; size: Theme.px(20); name: box.glyph; color: Theme.accent }
         Column {
             id: head
             anchors { left: sign.right; leftMargin: 14; right: button.left; rightMargin: 10 }
             y: 12
             spacing: 2
-            Text { textFormat: Text.PlainText; width: parent.width; elide: Text.ElideRight; text: box.title; color: Theme.text; font { pixelSize: 14; weight: Font.DemiBold } }
-            Text { width: parent.width; wrapMode: Text.Wrap; text: box.text; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+            Text { textFormat: Text.PlainText; width: parent.width; elide: Text.ElideRight; text: box.title; color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.DemiBold } }
+            Text { width: parent.width; wrapMode: Text.Wrap; text: box.text; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
         }
         PillButton { id: button; visible: box.action !== ""; width: visible ? implicitWidth : 0; enabled: !page.busy; anchors { right: parent.right; rightMargin: 12 } y: 12; primary: true; text: box.action; onClicked: box.wanted() }
-        Column { id: inner; y: Math.max(head.y + head.height, 46) + 6; width: parent.width }
+        Column { id: inner; y: Math.max(head.y + head.height, Theme.px(32) + 14) + 6; width: parent.width }
     }
 
     Column {
@@ -77,14 +77,14 @@ Flickable {
                 id: said
                 anchors { left: parent.left; leftMargin: 4; right: act.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
                 spacing: 2
-                Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: page.store.state.checking ? qsTr("Looking for updates…") : page.it.count > 0 ? qsTr("%n update(s)", "", page.it.count) : page.it.at > 0 ? qsTr("Everything is up to date") : qsTr("Not looked yet"); color: Theme.text; font { pixelSize: 20; weight: Font.Bold } }
-                Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: qsTr("Last looked: %1").arg(page.store.ago(page.it.at ?? 0)); color: Theme.dim; font.pixelSize: 12 }
+                Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: page.store.state.checking ? qsTr("Looking for updates…") : page.it.count > 0 ? qsTr("%n update(s)", "", page.it.count) : page.it.at > 0 ? qsTr("Everything is up to date") : qsTr("Not looked yet"); color: Theme.text; font { pixelSize: Theme.px(20); weight: Font.Bold } }
+                Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; text: qsTr("Last looked: %1").arg(page.store.ago(page.it.at ?? 0)); color: Theme.dim; font.pixelSize: Theme.px(12) }
             }
             Row {
                 id: act
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                 spacing: 8
-                PillButton { visible: page.width > 460 || page.it.count === 0; enabled: page.store.state.checking === false && !page.busy; glyph: "refresh"; text: qsTr("Look now"); onClicked: page.app.check() }
+                PillButton { visible: page.width > Theme.px(460) || page.it.count === 0; enabled: page.store.state.checking === false && !page.busy; glyph: "refresh"; text: qsTr("Look now"); onClicked: page.app.check() }
                 PillButton { visible: page.system.length + page.flatpaks.length > 0; enabled: !page.busy; primary: true; glyph: "update"; text: qsTr("Update everything"); onClicked: page.store.updateAll() }
             }
         }
@@ -106,7 +106,7 @@ Flickable {
                 model: page.unfolded ? page.system : page.system.slice(0, 6)
                 Line { required property var modelData; it_: modelData; note: (modelData.title !== modelData.name ? modelData.name + " · " : "") + modelData.old + " → " + modelData.version }
             }
-            Item { visible: page.system.length > 6; width: parent.width; height: 36; PillButton { x: 14; y: 4; implicitHeight: 28; text: page.unfolded ? qsTr("Show less") : qsTr("Show all %1").arg(page.system.length); onClicked: page.unfolded = !page.unfolded } }
+            Item { visible: page.system.length > 6; width: parent.width; height: Theme.px(28) + 8; PillButton { x: 14; y: 4; implicitHeight: Theme.px(28); text: page.unfolded ? qsTr("Show less") : qsTr("Show all %1").arg(page.system.length); onClicked: page.unfolded = !page.unfolded } }
         }
         Box {
             visible: page.flatpaks.length > 0
@@ -134,14 +134,14 @@ Flickable {
             visible: page.news.length > 0
             width: parent.width
             spacing: 8
-            Text { textFormat: Text.PlainText; width: parent.width; topPadding: 6; text: qsTr("News of Arch Linux since your last update"); wrapMode: Text.Wrap; color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } }
+            Text { textFormat: Text.PlainText; width: parent.width; topPadding: 6; text: qsTr("News of Arch Linux since your last update"); wrapMode: Text.Wrap; color: Theme.text; font { pixelSize: Theme.px(15); weight: Font.DemiBold } }
             Repeater { model: page.news; NewsItem { required property var modelData; width: all.width; app: page.app; it: modelData } }
         }
         Column { // what doesn't come by itself
             visible: [page.it.held, page.it.foreign, page.it.leftovers].some(l => (l ?? []).length > 0)
             width: parent.width
             spacing: 8
-            Text { textFormat: Text.PlainText; width: parent.width; topPadding: 6; text: qsTr("Good to know"); color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } }
+            Text { textFormat: Text.PlainText; width: parent.width; topPadding: 6; text: qsTr("Good to know"); color: Theme.text; font { pixelSize: Theme.px(15); weight: Font.DemiBold } }
             Note { visible: (page.it.held ?? []).length > 0; width: parent.width; glyph: "stop"; tint: Theme.dim; title: qsTr("%n package(s) stay old because pacman.conf says so", "", (page.it.held ?? []).length); text: (page.it.held ?? []).slice(0, 12).join(", ") + ((page.it.held ?? []).length > 12 ? "…" : "") + ". " + qsTr("What needs them newer may stop working.") }
             Note { visible: (page.it.foreign ?? []).length > 0; width: parent.width; glyph: "forum"; tint: Theme.dim; title: qsTr("%n package(s) are in no repository", "", (page.it.foreign ?? []).length); text: qsTr("They come from the AUR or from a file, and aren't updated here. To look, their names are sent to aur.archlinux.org."); actions: [{ name: qsTr("Look in the AUR"), act: () => page.app.askAur() }] }
             Note { visible: (page.it.leftovers ?? []).length > 0; width: parent.width; glyph: "description"; tint: Theme.dim; title: qsTr("%n new file(s) of settings wait for you", "", (page.it.leftovers ?? []).length); text: qsTr("You changed the settings of these, so the new ones were put next to them. Compare them, for example with pacdiff:") + "\n" + (page.it.leftovers ?? []).slice(0, 8).join("\n") }

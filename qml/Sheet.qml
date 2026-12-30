@@ -8,7 +8,7 @@ Item {
     property string subtitle
     property string glyph
     property color tint: Theme.accent
-    property int cardWidth: 460
+    property int cardWidth: Theme.px(460)
     property bool open: false
     property bool dismissable: true // by Escape
     property bool light: false // also by a click outside, where there is nothing to lose
@@ -77,18 +77,18 @@ Item {
             x: 20
             y: 20
             width: parent.width - 40
-            height: Math.max(sheet.glyph ? 36 : 0, words.height)
+            height: Math.max(sheet.glyph ? Theme.px(36) : 0, words.height)
             Rectangle {
                 visible: sheet.glyph !== ""
-                width: 36
-                height: 36
+                width: Theme.px(36)
+                height: width
                 radius: 12
                 color: Qt.alpha(sheet.tint, 0.2)
-                Glyph { anchors.centerIn: parent; name: sheet.glyph; size: 20; color: sheet.tint }
+                Glyph { anchors.centerIn: parent; name: sheet.glyph; size: Theme.px(20); color: sheet.tint }
             }
             Column {
                 id: words
-                x: sheet.glyph ? 48 : 0
+                x: sheet.glyph ? 12 + Theme.px(36) : 0
                 width: parent.width - x
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 2
@@ -98,7 +98,7 @@ Item {
                     text: sheet.title
                     textFormat: Text.PlainText
                     color: Theme.text
-                    font.pixelSize: 16
+                    font.pixelSize: Theme.px(16)
                     font.weight: Font.DemiBold
                 }
                 Text {
@@ -108,7 +108,7 @@ Item {
                     text: sheet.subtitle
                     textFormat: Text.PlainText
                     color: Theme.dim
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.px(12)
                 }
             }
         }
