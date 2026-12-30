@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Store
+# Waldrich Store
 
 **Apps, packages and updates for Arch Linux, with everything that will change shown before it does. For KDE Plasma 6, in dark and light glass.**
 
@@ -55,7 +55,7 @@ What it refuses:
 
 ## The part that runs as root
 
-The window never runs as root. Changing the packages of Arch does need root, so a separate program without a window does that, `vitro-store-engine`. It is started by polkit, with your password each time.
+The window never runs as root. Changing the packages of Arch does need root, so a separate program without a window does that, `waldrich-store-engine`. It is started by polkit, with your password each time.
 
 - It takes an action, names of packages and the fingerprint of the list you saw. Never a path, an address, an option or a command.
 - It works out the list again from the databases of `pacman`, and does nothing if it isn't the same one.
@@ -71,7 +71,7 @@ Without this part everything else works: looking, searching, updates, Flatpak an
 
 ## Updates
 
-A small service of your user, `vitro-stored`, looks for updates about once a day, at no fixed time. It uses a copy of the databases, like `checkupdates`, and doesn't look on battery or on a connection that is paid by use. In between it doesn't wake up.
+A small service of your user, `waldrich-stored`, looks for updates about once a day, at no fixed time. It uses a copy of the databases, like `checkupdates`, and doesn't look on battery or on a connection that is paid by use. In between it doesn't wake up.
 
 - **One notice for all of them**, once a week at most, or once a day or month. Never twice for the same updates. *Preferences* turns it off.
 - Nothing is ever installed, updated or removed by itself.
@@ -81,7 +81,7 @@ If Discover is installed too, it has a notifier of its own.
 
 ## The AUR
 
-Anybody can publish there, and nobody checks it. So it is only searched when you ask for it, and Vitro Store builds nothing from it. It shows the script and what the last change to it was, and opens a terminal with [`paru`](https://github.com/Morganamilo/paru), which shows them again and asks. Without `paru` it still shows them.
+Anybody can publish there, and nobody checks it. So it is only searched when you ask for it, and Waldrich Store builds nothing from it. It shows the script and what the last change to it was, and opens a terminal with [`paru`](https://github.com/Morganamilo/paru), which shows them again and asks. Without `paru` it still shows them.
 
 ## What it sends
 
@@ -96,7 +96,7 @@ With the lists of Arch Linux (core, extra, multilib), software drawing, without 
 
 | | Window | All drawn | Search, after the last letter | Memory |
 |---|---|---|---|---|
-| Vitro Store | 0.12 s | 0.5 s | 0.1 to 0.2 s | 90 MB |
+| Waldrich Store | 0.12 s | 0.5 s | 0.1 to 0.2 s | 90 MB |
 | Discover 6.7 | 0.24 s | 1.2 to 4.4 s | 0.1 to 0.2 s | 230 MB |
 
 Discover ran without PackageKit there, so it had less to do than usual.
@@ -116,8 +116,8 @@ You need Arch Linux, Qt 6.9 or later, KWindowSystem 6, CMake and a C++20 compile
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem flatpak fwupd
 sudo pacman -S --needed archlinux-appstream-data   # names, icons and descriptions of the apps in the repositories
-git clone https://github.com/jvwaldrich0/vitro-store
-cd vitro-store
+git clone https://github.com/jvwaldrich0/waldrich-store
+cd waldrich-store
 ./install.sh
 ./install.sh --engine   # to change the packages of Arch too; asks for your password
 ```
@@ -127,10 +127,10 @@ The first installs for your user only, in `~/.local`, and starts the service. Th
 It isn't a package, so nobody builds it again when an update brings a new version of libalpm or Qt that doesn't fit any more. It says so then: run both lines once more. `pacman` works in any case.
 
 ```sh
-vitro-store                           # the window
-vitro-store krita                     # search for it
-vitro-store --updates                 # what waits
-systemctl --user status vitro-store   # is the service running
+waldrich-store                           # the window
+waldrich-store krita                     # search for it
+waldrich-store --updates                 # what waits
+systemctl --user status waldrich-store   # is the service running
 ```
 
 ## Keyboard

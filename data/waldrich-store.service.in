@@ -1,12 +1,12 @@
 [Unit]
-Description=Vitro Store: looks for updates and installs what it was told to
+Description=Waldrich Store: looks for updates and installs what it was told to
 # whatever ends it, it comes back
 StartLimitIntervalSec=0
 
 [Service]
 Type=dbus
 BusName=@APP_ID@
-ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-stored
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-stored
 Restart=always
 RestartSec=1
 UMask=0077

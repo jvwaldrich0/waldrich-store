@@ -30,7 +30,7 @@ void Net::get(const QUrl &address, qint64 most, Answer answer)
         m_manager = std::make_unique<QNetworkAccessManager>();
     }
     QNetworkRequest request(address);
-    request.setHeader(QNetworkRequest::UserAgentHeader, u"vitro-store/" APP_VERSION ""_s);
+    request.setHeader(QNetworkRequest::UserAgentHeader, u"waldrich-store/" APP_VERSION ""_s);
     request.setRawHeader("Accept-Language", "en"); // not the language of the person
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     request.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);

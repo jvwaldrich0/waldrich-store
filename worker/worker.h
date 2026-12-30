@@ -7,7 +7,7 @@
 // this program with it, and not the window or the service.
 using Words = std::vector<std::string>;
 
-std::string runtime(); // $XDG_RUNTIME_DIR/vitro-store
+std::string runtime(); // $XDG_RUNTIME_DIR/waldrich-store
 std::string sum(const std::string &text); // SHA-256
 std::string digestOf(const std::vector<Arch::Change> &changes);
 

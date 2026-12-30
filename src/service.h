@@ -15,7 +15,7 @@
 class Service : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroStore")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Store")
 
 public:
     struct Around { // the tests have their own

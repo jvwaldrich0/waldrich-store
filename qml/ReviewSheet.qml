@@ -29,7 +29,7 @@ Sheet {
         width: parent.width
         glyph: "lock"
         title: sheet.store.problem("engine").title
-        text: sheet.store.problem("engine").text + " " + qsTr("It is installed once, from the folder with the source of Vitro Store, and asks for your password:") + "\n./install.sh --engine"
+        text: sheet.store.problem("engine").text + " " + qsTr("It is installed once, from the folder with the source of Waldrich Store, and asks for your password:") + "\n./install.sh --engine"
         actions: [{ name: qsTr("Copy the command"), act: () => { sheet.store.copy("./install.sh --engine"); sheet.app.toast(qsTr("The command was copied"), "content-copy"); } }]
     }
     Repeater {

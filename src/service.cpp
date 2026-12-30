@@ -47,7 +47,7 @@ Service::Service(Around around, QObject *parent)
     : QObject(parent)
     , m_around(std::move(around))
     , m_job(m_around.job)
-    , m_settings(QSettings::defaultFormat(), QSettings::UserScope, u"vitro-store"_s, u"vitro-stored"_s)
+    , m_settings(QSettings::defaultFormat(), QSettings::UserScope, u"waldrich-store"_s, u"waldrich-stored"_s)
 {
     m_hour.setTimerType(Qt::VeryCoarseTimer); // together with what else wakes up in that second
     m_hour.setInterval(3600 * 1000);
@@ -317,8 +317,8 @@ void Service::tell(const QString &title, const QString &text, const QString &pag
 {
     auto call = QDBusMessage::createMethodCall(Bell, BellPath, Bell, u"Notify"_s);
     const QString open = tr("Open");
-    const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(1))}, {u"category"_s, u"x-vitro.store"_s}};
-    call << u"Vitro Store"_s << 0u << QStringLiteral(APP_ID) << title << text.toHtmlEscaped() << QStringList{u"default"_s, open, u"open"_s, open} << hints << -1;
+    const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(1))}, {u"category"_s, u"x-waldrich.store"_s}};
+    call << u"Store"_s << 0u << QStringLiteral(APP_ID) << title << text.toHtmlEscaped() << QStringList{u"default"_s, open, u"open"_s, open} << hints << -1;
     auto *watch = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 10000), this);
     connect(watch, &QDBusPendingCallWatcher::finished, this, [this, watch, page] {
         const QDBusPendingReply<uint> reply = *watch;

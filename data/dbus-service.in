@@ -1,4 +1,4 @@
 [D-BUS Service]
 Name=@APP_ID@
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-stored
-SystemdService=vitro-store.service
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-stored
+SystemdService=waldrich-store.service

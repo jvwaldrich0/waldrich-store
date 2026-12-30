@@ -841,7 +841,7 @@ std::vector<std::string> list(const std::string &folder)
 
 bool copyFile(const std::string &from, const std::string &to)
 {
-    const std::string part = to + ".vitro-new";
+    const std::string part = to + ".waldrich-new";
     unlink(part.c_str());
     const int in = open(from.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW), out = in < 0 ? -1 : open(part.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0644);
     struct stat s{};
@@ -903,7 +903,7 @@ Lock lock(const Conf &conf, const std::string &proc)
             continue;
         std::string name;
         std::getline(std::ifstream(proc + '/' + id + "/comm"), name);
-        for (const char *one : {"pacman", "paru", "yay", "pamac-daemon", "packagekitd", "vitro-store-eng"})
+        for (const char *one : {"pacman", "paru", "yay", "pamac-daemon", "packagekitd", "waldrich-store-eng"})
             if (name == one) {
                 out.held = true;
                 out.by = name;
