@@ -43,7 +43,7 @@ Q_SIGNALS:
 class Window : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroStore.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Store.Window")
 
 public:
     QStringList pages;
@@ -162,7 +162,7 @@ class TestService : public QObject
     Q_OBJECT
     QTemporaryDir m_config;
     Bell m_bell;
-    QString file() const { return m_config.path() + u"/vitro-store/vitro-stored.conf"_s; }
+    QString file() const { return m_config.path() + u"/waldrich-store/waldrich-stored.conf"_s; }
 
 private Q_SLOTS:
     void initTestCase()
@@ -373,7 +373,7 @@ private Q_SLOTS:
         place.updates({u"a"_s}, {u"linux"_s});
         Window window;
         auto bus = QDBusConnection::sessionBus();
-        QVERIFY(bus.registerObject(u"/Window"_s, &window, QDBusConnection::ExportScriptableContents) && bus.registerService(u"io.github.jvwaldrich0.VitroStore.Window"_s));
+        QVERIFY(bus.registerObject(u"/Window"_s, &window, QDBusConnection::ExportScriptableContents) && bus.registerService(u"lu.waldrich.Store.Window"_s));
         Service service(place.around());
         service.Check(false);
         QTRY_COMPARE(QJsonDocument::fromJson(service.State().toUtf8())[u"count"_s].toInt(), 1);
@@ -381,7 +381,7 @@ private Q_SLOTS:
         QVERIFY(m_bell.titles.isEmpty());
         service.Open(u"updates"_s);
         QTRY_COMPARE(window.pages, QStringList{u"updates"_s});
-        bus.unregisterService(u"io.github.jvwaldrich0.VitroStore.Window"_s);
+        bus.unregisterService(u"lu.waldrich.Store.Window"_s);
         bus.unregisterObject(u"/Window"_s);
     }
     void theDesktopSeesIt() // while the window is closed
@@ -397,21 +397,21 @@ private Q_SLOTS:
         QCOMPARE(service.Start(compact(Place::steps({u"arch"_s}))), QString());
         QTRY_COMPARE(view.last[u"percent"_s].toInt(), 50);
         QCOMPARE(view.last[u"title"_s].toString(), u"Install x"_s);
-        QCOMPARE(desk.about[u"vitroJob"_s].toString(), u"install"_s);
+        QCOMPARE(desk.about[u"waldrichJob"_s].toString(), u"install"_s);
         QCOMPARE(desk.about[u"can"_s].toInt(), 0); // stopping is for the window, which knows when it may
         QFile::remove(place.dir.filePath(u"hold"_s));
         QTRY_COMPARE(view.ended, QList<uint>{1}); // the service tells how it ended
         QTRY_COMPARE(m_bell.titles.size(), 1);
         // an open window shows it itself
         place.write(u"hold"_s, "");
-        QVERIFY(bus.registerService(u"io.github.jvwaldrich0.VitroStore.Window"_s));
+        QVERIFY(bus.registerService(u"lu.waldrich.Store.Window"_s));
         QCOMPARE(service.Start(compact(Place::steps({u"arch"_s}))), QString());
         QTRY_COMPARE(QJsonDocument::fromJson(service.State().toUtf8())[u"percent"_s].toInt(), 50);
         QTest::qWait(700);
         QCOMPARE(desk.asked, 1);
         QFile::remove(place.dir.filePath(u"hold"_s));
         QTRY_VERIFY(!QJsonDocument::fromJson(service.State().toUtf8())[u"job"_s][u"active"_s].toBool());
-        for (const QString &name : {u"io.github.jvwaldrich0.VitroStore.Window"_s, u"org.kde.kuiserver"_s})
+        for (const QString &name : {u"lu.waldrich.Store.Window"_s, u"org.kde.kuiserver"_s})
             bus.unregisterService(name);
         for (const QString &path : {u"/JobViewServer"_s, u"/view"_s, u"/Window"_s})
             bus.unregisterObject(path);
@@ -450,7 +450,7 @@ private Q_SLOTS:
     {
         Place place;
         {
-            QSettings settings(QSettings::NativeFormat, QSettings::UserScope, u"vitro-store"_s, u"vitro-stored"_s);
+            QSettings settings(QSettings::NativeFormat, QSettings::UserScope, u"waldrich-store"_s, u"waldrich-stored"_s);
             settings.setValue(u"looked"_s, QDateTime::currentSecsSinceEpoch() - 3600);
         }
         Service::Around around = place.around();

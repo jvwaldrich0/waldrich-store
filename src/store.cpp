@@ -75,8 +75,8 @@ void Rows::refresh()
 Store::Around Store::Around::real()
 {
     Around out;
-    out.worker = QCoreApplication::applicationDirPath() + u"/vitro-store-worker"_s;
-    out.cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + u"/vitro-store"_s;
+    out.worker = QCoreApplication::applicationDirPath() + u"/waldrich-store-worker"_s;
+    out.cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + u"/waldrich-store"_s;
     out.language = QLocale().name();
     return out;
 }

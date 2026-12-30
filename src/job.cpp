@@ -38,8 +38,8 @@ bool lives(qint64 pid) { return pid > 1 && (kill(pid_t(pid), 0) == 0 || errno ==
 
 Job::Places Job::Places::real()
 {
-    const QString own = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + u"/vitro-store"_s;
-    return {{u"pkexec"_s, QStringLiteral(ENGINE_DIR) + u"/vitro-store-engine"_s}, QCoreApplication::applicationDirPath() + u"/vitro-store-worker"_s, u"/run/vitro-store"_s, own};
+    const QString own = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + u"/waldrich-store"_s;
+    return {{u"pkexec"_s, QStringLiteral(ENGINE_DIR) + u"/waldrich-store-engine"_s}, QCoreApplication::applicationDirPath() + u"/waldrich-store-worker"_s, u"/run/waldrich-store"_s, own};
 }
 
 Job::Job(Places places, QObject *parent)

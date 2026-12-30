@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The part of Vitro Store that runs as root, started by polkit (pkexec) for one change of the Arch packages:
-//   vitro-store-engine ID DIGEST install|remove|upgrade [NAME | pick:NAME | also:NAME]...
+// The part of Waldrich Store that runs as root, started by polkit (pkexec) for one change of the Arch packages:
+//   waldrich-store-engine ID DIGEST install|remove|upgrade [NAME | pick:NAME | also:NAME]...
 // It takes names of packages, never a path, an address, an option or a command. DIGEST stands for the list that the person
 // saw: it makes the list again, twice, and changes nothing when it isn't the same one.
 // The work is done by a unit of systemd, not by a child of the window: closing the window, a crash of it or the end of the
@@ -28,8 +28,8 @@ using namespace Arch;
 
 namespace
 {
-const char Unit[] = "vitro-store-engine.service";
-const std::string Seen = "/run/vitro-store", Kept = "/var/lib/vitro-store", Copy = Kept + "/arch", Now = Kept + "/now", Old = Kept + "/old", Journal = Kept + "/current";
+const char Unit[] = "waldrich-store-engine.service";
+const std::string Seen = "/run/waldrich-store", Kept = "/var/lib/waldrich-store", Copy = Kept + "/arch", Now = Kept + "/now", Old = Kept + "/old", Journal = Kept + "/current";
 volatile sig_atomic_t stopped = 0;
 
 bool within(const std::string &text, const char *letters, size_t least, size_t most) { return text.size() >= least && text.size() <= most && text.find_first_not_of(letters) == text.npos; }
@@ -71,7 +71,7 @@ int handOver(const std::vector<std::string> &words)
     const auto then = [&](int result) { r = r < 0 ? r : result; };
     then(sd_bus_message_append(m, "ss", Unit, "fail"));
     then(sd_bus_message_open_container(m, 'a', "(sv)"));
-    then(sd_bus_message_append(m, "(sv)(sv)", "Description", "s", "Vitro Store: changes the installed packages", "Type", "s", "exec"));
+    then(sd_bus_message_append(m, "(sv)(sv)", "Description", "s", "Waldrich Store: changes the installed packages", "Type", "s", "exec"));
     then(sd_bus_message_append(m, "(sv)(sv)(sv)", "KillMode", "s", "mixed", "TimeoutStopUSec", "t", uint64_t(45) * 60 * 1000000, "CollectMode", "s", "inactive-or-failed")); // a shutdown waits
     then(sd_bus_message_append(m, "(sv)(sv)", "OOMPolicy", "s", "continue", "OOMScoreAdjust", "i", -900));
     then(sd_bus_message_open_container(m, 'r', "sv"));
@@ -281,7 +281,7 @@ int run(const std::string &id, const std::string &digest, const Request &request
     Bus logind; // while this answer is held, nothing suspends or shuts down the computer without asking
     sd_bus_message *held = nullptr;
     if (logind.bus)
-        sd_bus_call_method(logind.bus, "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", "Inhibit", nullptr, &held, "ssss", "shutdown:sleep:idle:handle-lid-switch", "Vitro Store", "Packages are being installed", "block");
+        sd_bus_call_method(logind.bus, "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", "Inhibit", nullptr, &held, "ssss", "shutdown:sleep:idle:handle-lid-switch", "Waldrich Store", "Packages are being installed", "block");
 
     Conf conf;
     if (!Conf::read(conf))
@@ -308,7 +308,7 @@ int main(int argc, char *argv[])
     setenv("HOME", "/root", 1);
     umask(022); // the hooks make files for everybody
     if (geteuid() != 0 || getuid() != 0) {
-        fputs("vitro-store-engine is started by Vitro Store, through polkit.\n", stderr);
+        fputs("waldrich-store-engine is started by Waldrich Store, through polkit.\n", stderr);
         return 1;
     }
     std::vector<std::string> words(argv + 1, argv + argc);
@@ -317,7 +317,7 @@ int main(int argc, char *argv[])
         words.erase(words.begin());
     Request request;
     if (chdir("/") != 0 || words.size() < 3 || !within(words[0], "0123456789abcdef", 8, 32) || !within(words[1], "0123456789abcdef", 64, 64) || !Request::parse({words.begin() + 2, words.end()}, request)) {
-        fputs("usage: vitro-store-engine ID DIGEST install|remove|upgrade [NAME | pick:NAME | also:NAME]...\n", stderr);
+        fputs("usage: waldrich-store-engine ID DIGEST install|remove|upgrade [NAME | pick:NAME | also:NAME]...\n", stderr);
         return 2;
     }
     return here ? run(words[0], words[1], request) : handOver(words);

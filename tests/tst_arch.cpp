@@ -1,4 +1,5 @@
 #include <csignal>
+#include <unistd.h>
 #include <sys/resource.h>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Arch packages: real packages, signatures and transactions of libalpm, in a small system of their own.
@@ -507,6 +508,23 @@ private Q_SLOTS:
         now = lock(repo.conf, repo.path("proc").toStdString());
         QVERIFY(now.held);
         QCOMPARE(now.by, std::string("pacman"));
+        // the engine, as the kernel cuts its name to 15 characters, is known by its command line
+        Little other;
+        other.write("root/var/lib/pacman/db.lck", "");
+        other.write("proc/14/comm", "waldrich-store-\n");
+        other.write("proc/14/cmdline", QByteArray("/usr/lib/waldrich-store-engine\0--x\0", 34));
+        now = lock(other.conf, other.path("proc").toStdString());
+        QVERIFY(now.held);
+        QCOMPARE(now.by, std::string("waldrich-store-engine"));
+        // and the worker, with the same comm, is not the engine
+        Little worker;
+        worker.write("root/var/lib/pacman/db.lck", "");
+        worker.write("proc/15/comm", "waldrich-store-\n");
+        worker.write("proc/15/cmdline", QByteArray("waldrich-store-worker\0", 22));
+        QVERIFY(!lock(worker.conf, worker.path("proc").toStdString()).held);
+        // nor are we ourselves
+        worker.write(QStringLiteral("proc/%1/comm").arg(getpid()).toStdString().c_str(), "pacman\n");
+        QVERIFY(!lock(worker.conf, worker.path("proc").toStdString()).held);
         QVERIFY(repo.there("root/var/lib/pacman/db.lck"));
     }
 

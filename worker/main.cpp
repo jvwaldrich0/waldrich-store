@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// What Vitro Store asks for as an ordinary person: updates, what a change would do, and the work with Flatpak and firmware.
+// What Waldrich Store asks for as an ordinary person: updates, what a change would do, and the work with Flatpak and firmware.
 #include "worker.h"
 #include "json.h"
 
@@ -21,7 +21,7 @@ using namespace Arch;
 std::string runtime()
 {
     const char *folder = getenv("XDG_RUNTIME_DIR");
-    return std::string(folder && *folder == '/' ? folder : "/nonexistent") + "/vitro-store";
+    return std::string(folder && *folder == '/' ? folder : "/nonexistent") + "/waldrich-store";
 }
 
 std::string sum(const std::string &text)
@@ -53,7 +53,7 @@ namespace
 {
 const char *configuration() // another one only for the tests: what runs as root never looks at this
 {
-    const char *file = getenv("VITRO_STORE_PACMAN_CONF");
+    const char *file = getenv("WALDRICH_STORE_PACMAN_CONF");
     return file && *file == '/' ? file : "/etc/pacman.conf";
 }
 
@@ -62,7 +62,7 @@ std::string cache()
     const char *folder = getenv("XDG_CACHE_HOME"), *home = getenv("HOME");
     std::string out = folder && *folder == '/' ? folder : std::string(home ? home : "/nonexistent") + "/.cache";
     mkdir(out.c_str(), 0700);
-    out += "/vitro-store";
+    out += "/waldrich-store";
     mkdir(out.c_str(), 0700);
     return out + "/arch";
 }
@@ -138,12 +138,12 @@ std::string arch(bool online)
     }
     const Lock held = lock(conf);
     std::string interrupted;
-    std::getline(std::ifstream("/var/lib/vitro-store/current"), interrupted);
+    std::getline(std::ifstream("/var/lib/waldrich-store/current"), interrupted);
     // the last full upgrade: news older than it were there to be read
     int64_t last = 0;
     std::ifstream log(conf.log);
     for (std::string line; std::getline(log, line);)
-        if (line.find("starting full system upgrade") != line.npos || line.find("vitro-store: full upgrade") != line.npos) {
+        if (line.find("starting full system upgrade") != line.npos || line.find("waldrich-store: full upgrade") != line.npos) {
             tm when{};
             if (strptime(line.c_str(), "[%Y-%m-%dT%H:%M:%S%z]", &when))
                 last = timegm(&when) - when.tm_gmtoff;
@@ -256,8 +256,8 @@ std::string package(const std::string &name)
 
 int main(int argc, char *argv[])
 {
-    if (geteuid() == 0 && !getenv("VITRO_STORE_PACMAN_CONF")) {
-        fputs("vitro-store-worker doesn't run as root.\n", stderr);
+    if (geteuid() == 0 && !getenv("WALDRICH_STORE_PACMAN_CONF")) {
+        fputs("waldrich-store-worker doesn't run as root.\n", stderr);
         return 1;
     }
     umask(022);
@@ -288,7 +288,7 @@ int main(int argc, char *argv[])
     else if (what == "firmware-run" && words.size() == 4)
         return Firmware::run(words[0], words[1], words[2], words[3]);
     else {
-        fputs("vitro-store-worker is started by Vitro Store.\n", stderr);
+        fputs("waldrich-store-worker is started by Waldrich Store.\n", stderr);
         return 2;
     }
     puts(out.c_str());

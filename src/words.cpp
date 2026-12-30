@@ -98,13 +98,13 @@ Words::Said Words::problem(const QString &code, const QStringList &items)
     if (code == u"power")
         return {Tr::tr("It needs the power supply"), Tr::tr("A device must not run out of power while its firmware is written. Plug the computer in, and try again. %1").arg(all)};
     if (code == u"engine")
-        return {Tr::tr("One step is missing"), Tr::tr("Changing the packages of Arch needs a small part of Vitro Store that runs as root, and it isn't installed. Flatpak apps and firmware work without it.")};
+        return {Tr::tr("One step is missing"), Tr::tr("Changing the packages of Arch needs a small part of Waldrich Store that runs as root, and it isn't installed. Flatpak apps and firmware work without it.")};
     if (code == u"rebuild")
-        return {Tr::tr("Vitro Store has to be built again"), Tr::tr("An update brought a newer version of a library that it uses. In the folder with its source: ./install.sh and ./install.sh --engine. Until then, pacman and flatpak work in a terminal.")};
+        return {Tr::tr("Waldrich Store has to be built again"), Tr::tr("An update brought a newer version of a library that it uses. In the folder with its source: ./install.sh and ./install.sh --engine. Until then, pacman and flatpak work in a terminal.")};
     if (code == u"died")
         return {Tr::tr("It ended in the middle"), Tr::tr("The part that did the work is gone, and didn't say how far it came. Look at the log, and look for updates before anything else.")};
     if (code == u"service")
-        return {Tr::tr("The service of Vitro Store doesn't answer"), Tr::tr("It does the work, so that closing this window doesn't stop it. Start it with: systemctl --user start vitro-store")};
+        return {Tr::tr("The service of Waldrich Store doesn't answer"), Tr::tr("It does the work, so that closing this window doesn't stop it. Start it with: systemctl --user start waldrich-store")};
     if (code == u"ignored")
         return {Tr::tr("It is told to stay as it is"), Tr::tr("pacman.conf says that %1 isn't touched.").arg(all)};
     return {Tr::tr("It didn't work"), all.isEmpty() ? Tr::tr("The log may say more.") : all};

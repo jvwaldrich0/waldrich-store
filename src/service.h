@@ -10,12 +10,12 @@
 #include <QSettings>
 #include <functional>
 
-// What the window and Dynamic Island see: the updates that wait, and the job that runs. It looks for updates now and then,
+// What the window and Waldrich Island see: the updates that wait, and the job that runs. It looks for updates now and then,
 // says it once, and never installs anything by itself.
 class Service : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroStore")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Store")
 
 public:
     struct Around { // the tests have their own

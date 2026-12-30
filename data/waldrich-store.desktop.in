@@ -1,25 +1,25 @@
 [Desktop Entry]
 Type=Application
-Name=Vitro Store
-Name[es]=Vitro Store
-Name[pt]=Vitro Store
+Name=Store
+Name[es]=Store
+Name[pt]=Store
 GenericName=App store and updates
 GenericName[es]=Tienda de aplicaciones y actualizaciones
 GenericName[pt]=Loja de aplicativos e atualizações
 Comment=Find, install and update apps from Arch Linux and Flatpak
 Comment[es]=Busque, instale y actualice aplicaciones de Arch Linux y Flatpak
 Comment[pt]=Encontre, instale e atualize aplicativos do Arch Linux e do Flatpak
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-store
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-store
 Icon=@APP_ID@
 Terminal=false
 StartupNotify=true
-StartupWMClass=vitro-store
+StartupWMClass=waldrich-store
 Categories=Qt;KDE;System;PackageManager;
-Keywords=store;apps;install;remove;update;upgrade;packages;pacman;flatpak;firmware;discover;vitro;loja;tienda;aplicativos;aplicaciones;instalar;remover;desinstalar;atualizar;actualizar;pacotes;paquetes;
+Keywords=store;apps;install;remove;update;upgrade;packages;pacman;flatpak;firmware;discover;waldrich;loja;tienda;aplicativos;aplicaciones;instalar;remover;desinstalar;atualizar;actualizar;pacotes;paquetes;
 Actions=updates;
 
 [Desktop Action updates]
 Name=Updates
 Name[es]=Actualizaciones
 Name[pt]=Atualizações
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-store --updates
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-store --updates

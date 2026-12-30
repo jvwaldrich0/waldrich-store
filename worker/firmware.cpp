@@ -17,7 +17,7 @@ struct Client {
     bool fine;
     Client()
     {
-        fwupd_client_set_user_agent_for_package(client, "vitro-store", APP_VERSION);
+        fwupd_client_set_user_agent_for_package(client, "waldrich-store", APP_VERSION);
         fine = fwupd_client_connect(client, nullptr, &error);
     }
     ~Client()

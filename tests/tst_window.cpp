@@ -36,7 +36,7 @@ static void hear(QtMsgType type, const QMessageLogContext &, const QString &text
 class Fake : public QObject // the service
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroStore")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Store")
 
 public:
     QStringList starts, other;
@@ -171,7 +171,7 @@ struct Shop {
         engine = std::make_unique<QQmlApplicationEngine>();
         engine->addImageProvider(u"theme"_s, new Icons);
         engine->setInitialProperties({{u"store"_s, QVariant::fromValue(store.get())}});
-        engine->loadFromModule("VitroStore", "Main");
+        engine->loadFromModule("WaldrichStore", "Main");
         window = qobject_cast<QQuickWindow *>(engine->rootObjects().value(0));
         if (!window || !QTest::qWaitForWindowExposed(window))
             qFatal("no window");
@@ -318,7 +318,7 @@ private Q_SLOTS:
         o.open();
         o.write(u"bin/worker"_s, "#!/bin/sh\nexit 127\n");
         o.store->install(u"arch::app3"_s);
-        QVERIFY(o.says(u"Vitro Store has to be built again"_s));
+        QVERIFY(o.says(u"Waldrich Store has to be built again"_s));
     }
     void choicesMakeANewList()
     {
@@ -370,7 +370,7 @@ private Q_SLOTS:
         o.store->install(u"arch::app3"_s);
         QTRY_VERIFY(o.store->review()->ready());
         o.store->start();
-        QVERIFY(o.says(u"systemctl --user start vitro-store"_s));
+        QVERIFY(o.says(u"systemctl --user start waldrich-store"_s));
     }
     void newsBeforeTheUpdate()
     {
@@ -456,7 +456,7 @@ private Q_SLOTS:
             QCOMPARE(o.store->paru(name), QString());
         QVERIFY(o.service.starts.isEmpty());
         for (const QByteArray &head : std::as_const(o.web.heads)) { // nothing about the person or the computer
-            QVERIFY(head.contains("User-Agent: vitro-store/"));
+            QVERIFY(head.contains("User-Agent: waldrich-store/"));
             QVERIFY(!head.contains("Cookie") && !head.contains(qgetenv("USER") + ' ') && !head.contains(QSysInfo::machineHostName().toUtf8() + ' ') && !head.contains("Referer"));
         }
         if (const QString to = qEnvironmentVariable("PICTURES"); !to.isEmpty())

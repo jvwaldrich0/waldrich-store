@@ -18,7 +18,7 @@ using namespace Qt::StringLiterals;
 class Door : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroStore.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Store.Window")
 
 public:
     using QObject::QObject;
@@ -33,21 +33,21 @@ Q_SIGNALS:
 int main(int argc, char *argv[])
 {
     if (geteuid() == 0) {
-        fputs("Vitro Store doesn't run as root. What needs that is done by a small part of it, which asks for the password.\n", stderr);
+        fputs("Waldrich Store doesn't run as root. What needs that is done by a small part of it, which asks for the password.\n", stderr);
         return 1;
     }
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
-    app.setOrganizationName(u"vitro-store"_s);
-    app.setApplicationName(u"vitro-store"_s);
+    app.setOrganizationName(u"waldrich-store"_s);
+    app.setApplicationName(u"waldrich-store"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Store"_s);
+    app.setApplicationDisplayName(u"Store"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
 
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-store_en.qm"_s)) // "1 file", "2 files"
+    if (plurals.load(u":/i18n/waldrich-store_en.qm"_s)) // "1 file", "2 files"
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-store"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-store"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -72,7 +72,7 @@ int main(int argc, char *argv[])
     engine.addImageProvider(u"theme"_s, new Icons);
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{u"store"_s, QVariant::fromValue(&store)}});
-    engine.loadFromModule("VitroStore", "Main");
+    engine.loadFromModule("WaldrichStore", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     const auto come = [&](const QString &page) { QMetaObject::invokeMethod(engine.rootObjects().constFirst(), "come", QVariant(page)); };

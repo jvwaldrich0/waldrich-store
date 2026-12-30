@@ -32,7 +32,7 @@ class TestFlatpak : public QObject
     QJsonObject worker(const QStringList &words) { return QJsonDocument::fromJson(run(QStringLiteral(WORKER), words)).object(); }
     QJsonObject state()
     {
-        QFile file(m_dir.filePath(u"run/vitro-store/state.json"_s));
+        QFile file(m_dir.filePath(u"run/waldrich-store/state.json"_s));
         return file.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(file.readAll()).object() : QJsonObject();
     }
     static QString problems(const QJsonObject &o)

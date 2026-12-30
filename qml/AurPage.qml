@@ -108,7 +108,7 @@ Item {
         visible: !!page.one
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
         spacing: 8
-        Text { width: parent.width; wrapMode: Text.Wrap; text: qsTr("Vitro Store doesn't build it. This opens a terminal with “%1”, which shows the script again and asks before each step.").arg(page.store.paru(page.one?.name ?? "")); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+        Text { width: parent.width; wrapMode: Text.Wrap; text: qsTr("Waldrich Store doesn't build it. This opens a terminal with “%1”, which shows the script again and asks before each step.").arg(page.store.paru(page.one?.name ?? "")); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
         Flow {
             width: parent.width
             spacing: 8

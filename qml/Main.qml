@@ -23,7 +23,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: (paged ? store.page.name ?? "" : heading) + " — Vitro Store"
+    title: (paged ? store.page.name ?? "" : heading) + " — Store"
     width: 1120
     height: 760
     minimumWidth: 340
@@ -90,7 +90,7 @@ Window {
         question.ask(qsTr("Open this address?"), address, [{ name: qsTr("Open %1 in the browser").arg(store.host(address)), glyph: "open-in-new", act: () => { if (!store.visit(address)) toast(qsTr("It isn't an address of the web."), "error"); } }, { name: qsTr("Copy the address"), glyph: "content-copy", act: () => store.copy(address) }], "open-in-new");
     }
     function build(name) {
-        question.ask(qsTr("Build %1?").arg(name), qsTr("It was written by somebody whom neither Arch Linux nor Vitro Store checked. Its script runs with your rights, and what it installs can do everything. Go on only when you read it, and understand it."), [{ name: qsTr("I read it: open the terminal"), note: store.paru(name), glyph: "terminal", danger: true, act: () => { if (!store.terminal(name)) toast(qsTr("The terminal didn't start."), "error"); } }], "warning");
+        question.ask(qsTr("Build %1?").arg(name), qsTr("It was written by somebody whom neither Arch Linux nor Waldrich Store checked. Its script runs with your rights, and what it installs can do everything. Go on only when you read it, and understand it."), [{ name: qsTr("I read it: open the terminal"), note: store.paru(name), glyph: "terminal", danger: true, act: () => { if (!store.terminal(name)) toast(qsTr("The terminal didn't start."), "error"); } }], "warning");
     }
     function stage(job) {
         if (job.asking)
