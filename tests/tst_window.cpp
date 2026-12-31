@@ -296,6 +296,22 @@ private Q_SLOTS:
         QTest::qWait(100);
         QVERIFY(o.service.starts.isEmpty());
     }
+    void opensAgain()
+    {
+        Shop o;
+        o.open();
+        for (const bool byMouse : {true, false, true}) {
+            o.store->remove(u"arch::paint"_s);
+            QTRY_VERIFY(o.sheet());
+            QTRY_VERIFY(o.store->review()->ready());
+            if (byMouse)
+                QVERIFY(o.click(u"Cancel"_s));
+            else
+                o.key(Qt::Key_Escape);
+            QTRY_VERIFY(!o.sheet());
+            QVERIFY(!o.store->review()->open());
+        }
+    }
     void problemsStopIt()
     {
         Shop o;

@@ -12,7 +12,7 @@ Sheet {
     readonly property var manual: upgrading ? app.freshNews.filter(n => n.manual) : []
     property bool seen: false // the news
     readonly property bool can: it.ready && (manual.length === 0 || seen) && store.state.job?.active !== true
-    open: it.open
+    Binding on open { value: sheet.it.open } // not a plain one, which dismiss() would break
     cardWidth: Theme.px(560)
     glyph: it.steps.some(s => s.removing) ? "delete" : "fact-check"
     tint: it.grave ? Theme.warning : Theme.accent
